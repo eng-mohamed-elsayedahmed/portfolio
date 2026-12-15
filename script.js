@@ -916,7 +916,7 @@ function initImageFallbacks() {
 }
 
 // ---- Contact Form (Web3Forms Email) ----
-const WEB3FORMS_KEY = '4242e461-4080-407c-a1c9-4ac858fbed33';
+const WEB3FORMS_KEY = '6054173a-a85c-4a53-b6a4-43d172bbf8e0';
 
 function initContactForm() {
   const form = document.getElementById('contactForm');
