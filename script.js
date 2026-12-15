@@ -1,5 +1,5 @@
 /* ============================================
-   Mohamed Elsayed - Portfolio JavaScript
+   Mohamed Mahmoud - Portfolio JavaScript
    Bilingual (EN/AR), Theme Toggle, Animations
    ============================================ */
 
@@ -237,7 +237,7 @@ const translations = {
     "contact.send": "Send Message",
 
     // Footer
-    "footer.text": "Designed & Built by Mohamed Mahmoud Elsayed Ahmed",
+    "footer.text": "Designed & Built by Mohamed Mahmoud",
     "footer.lab": "Also on this domain: tools and games I built for fun",
     "footer.rights": "All rights reserved."
   },
@@ -474,7 +474,7 @@ const translations = {
     "contact.send": "إرسال الرسالة",
 
     // Footer
-    "footer.text": "تصميم وبناء محمد محمود السيد أحمد",
+    "footer.text": "تصميم وبناء محمد محمود",
     "footer.lab": "على نفس الدومين: أدوات وألعاب صنعتها",
     "footer.rights": "جميع الحقوق محفوظة."
   }
