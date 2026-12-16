@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafeeq Books: Online Bookstore Case Study | Mohamed Mahmoud</title>
+<meta name="description" content="How I designed and built Rafeeq Books, an Arabic and English online bookstore in Egypt with 19,000+ titles, on Laravel and React, with tested pricing and returns.">
+<meta name="author" content="Mohamed Mahmoud">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://eng-mohamed-elsayedahmed.github.io/portfolio/projects/rafeeq.html">
+<meta name="theme-color" content="#8A6418">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rafeeq Books: every price has one source">
+<meta property="og:description" content="How I designed and built Rafeeq Books, an Arabic and English online bookstore in Egypt with 19,000+ titles, on Laravel and React, with tested pricing and returns.">
+<meta property="og:url" content="https://eng-mohamed-elsayedahmed.github.io/portfolio/projects/rafeeq.html">
+<meta property="og:image" content="https://eng-mohamed-elsayedahmed.github.io/portfolio/assets/img/projects/rafeeq-full.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Rafeeq Books: every price has one source",
+  "description": "How I designed and built Rafeeq Books, an Arabic and English online bookstore in Egypt with 19,000+ titles, on Laravel and React, with tested pricing and returns.",
+  "url": "https://eng-mohamed-elsayedahmed.github.io/portfolio/projects/rafeeq.html",
+  "image": "https://eng-mohamed-elsayedahmed.github.io/portfolio/assets/img/projects/rafeeq-full.jpg",
+  "inLanguage": [
+    "en",
+    "ar"
+  ],
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Mahmoud",
+    "url": "https://eng-mohamed-elsayedahmed.github.io/portfolio/"
+  },
+  "about": [
+    {
+      "@type": "WebSite",
+      "name": "Rafeeq Books",
+      "url": "https://rafeeqbooks.com/"
+    }
+  ]
+}
+</script>
+<style>
+/* Plum, shared by the Sumu and Floréa brands; each store section adds its own accent. */
+:root{
+  --blue:#7A3558; --blue-2:#E3A6C0; --navy:#2B1420; --ok:#22A06B; --warn:#E5A50A;
+  --font-display:'Cairo',sans-serif; --font-body:'Inter',sans-serif; --font-mono:'JetBrains Mono',monospace;
+  --maxw:1100px; --r:14px;
+  --bg:#140E13; --bg-2:#1B141A; --panel:#211820; --line:rgba(255,255,255,.09);
+  --ink:#F6EFF2; --ink-2:#C2B3BB; --ink-3:#9A8992; --glow:rgba(227,166,192,.12); --hl:rgba(227,166,192,.16);
+}
+:root[data-theme="light"]{
+  --bg:#FBF7F5; --bg-2:#FFFFFF; --panel:#FFFFFF; --line:rgba(122,53,88,.16);
+  --ink:#2B1420; --ink-2:#5F4A55; --ink-3:#7D6873; --glow:rgba(122,53,88,.08); --hl:rgba(122,53,88,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[dir="rtl"] body{font-family:var(--font-display)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
+.back{font-family:var(--font-mono);font-size:.82rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px}
+.back:hover{color:var(--blue-2)}
+.bar-sp{flex:1}
+.tbtn{border:1px solid var(--line);background:transparent;color:var(--ink-2);font:inherit;font-size:.78rem;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer}
+.tbtn:hover{color:var(--ink);border-color:var(--blue-2)}
+
+.hero{padding:72px 0 48px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 15% 0%,var(--glow),transparent 70%);pointer-events:none}
+.eyebrow{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-2);margin-bottom:20px}
+:root[data-theme="light"] .eyebrow{color:var(--blue)}
+h1{font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,4.8vw,3.5rem);line-height:1.12;letter-spacing:-.02em;max-width:18ch}
+h1 em{font-style:normal;color:var(--blue-2)}
+:root[data-theme="light"] h1 em{color:var(--blue)}
+.lede{margin-top:22px;max-width:64ch;color:var(--ink-2);font-size:1.04rem}
+.lede b{color:var(--ink)}
+.facts{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.fact{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-family:var(--font-mono);font-size:.76rem;color:var(--ink-2)}
+.fact b{color:var(--ink);font-weight:600}
+.cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:.9rem;border:1px solid var(--line);color:var(--ink)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{border-color:var(--blue-2)}
+
+.shot{margin:8px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);box-shadow:0 30px 80px -40px rgba(43,20,32,.6)}
+.shot figcaption{font-size:.8rem;color:var(--ink-3);padding:10px 16px;border-top:1px solid var(--line)}
+
+section{padding:60px 0;border-top:1px solid var(--line)}
+.shead{margin-bottom:30px}
+.skicker{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:11px}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.25;letter-spacing:-.01em;max-width:30ch}
+.snote{margin-top:12px;max-width:66ch;color:var(--ink-2);font-size:.95rem}
+.snote code,.note code{font-family:var(--font-mono);font-size:.84em;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--blue-2)}
+:root[data-theme="light"] .snote code,:root[data-theme="light"] .note code{color:var(--blue)}
+
+/* ---- notes ---- */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.note{background:var(--bg-2);padding:24px 26px}
+.note h3{font-family:var(--font-display);font-size:1.02rem;font-weight:700;margin-bottom:9px}
+.note p{color:var(--ink-2);font-size:.92rem}
+
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.st{font-family:var(--font-mono);font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:8px 13px;color:var(--ink-2)}
+.st b{color:var(--ink);font-weight:500}
+
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--ink-3);font-size:.86rem}
+footer a{color:var(--blue-2)}
+.disc{max-width:70ch}
+
+[dir="rtl"] .eyebrow,[dir="rtl"] .skicker,[dir="rtl"] .back,[dir="rtl"] .fact,[dir="rtl"] .card-h,[dir="rtl"] th,[dir="rtl"] .bal,[dir="rtl"] .st{font-family:var(--font-display);letter-spacing:0}
+@media(max-width:860px){.lx{grid-template-columns:1fr}.notes{grid-template-columns:1fr}}
+@media(max-width:560px){.hero{padding:48px 0 36px}th,td{padding:9px 12px}td.cr{padding-inline-start:26px}td.code{width:56px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+section[id]{--ac:var(--ac-d)}
+:root[data-theme="light"] section[id]{--ac:var(--ac-l)}
+.store{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.pics{position:relative;padding-bottom:34px}
+.pics .desk{border:1px solid var(--line);border-radius:var(--r);width:100%;height:auto;box-shadow:0 30px 70px -40px rgba(43,20,32,.7)}
+.pics .phone{position:absolute;bottom:0;inset-inline-end:18px;width:25%;height:auto;border-radius:16px;border:4px solid var(--panel);box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+:root[data-theme="light"] footer a{color:var(--blue)}
+.alt .pics{order:2}
+.store .skicker{color:var(--ac)}
+.store .role{margin-top:14px;color:var(--ink-2);font-size:.97rem}
+.pts{list-style:none;margin:18px 0 22px;display:grid;gap:11px}
+.pts li{color:var(--ink-2);font-size:.92rem;padding-inline-start:14px;border-inline-start:2px solid var(--ac)}
+.pts b{color:var(--ink)}
+@media(max-width:860px){.store{grid-template-columns:1fr;gap:26px}.store>*{min-width:0}.alt .pics{order:0}}
+
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hgrid>*,.two>*{min-width:0}
+.hgrid h1{font-size:clamp(1.9rem,3.7vw,2.9rem)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.led{border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);overflow:hidden}
+.led h3{font-family:var(--font-display);font-size:1rem;font-weight:700;padding:15px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.led dl{padding:6px 20px 14px}
+.led dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.led dl div:last-child{border:0;font-weight:700}
+.led dt{color:var(--ink-2)}.led div:last-child>dt{color:var(--ink)}
+.led dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.led p{padding:0 20px 18px;color:var(--ink-2);font-size:.88rem}
+.cap{margin-top:14px;color:var(--ink-3);font-size:.82rem}
+.chain{list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;counter-reset:c}
+.chain li{counter-increment:c;border:1px solid var(--line);border-top:3px solid var(--blue-2);border-radius:10px;background:var(--bg-2);padding:16px 18px;font-size:.9rem;color:var(--ink-2)}
+.chain li::before{content:counter(c);display:block;font-family:var(--font-mono);font-size:.76rem;color:var(--ink-3);margin-bottom:5px}
+.chain b{display:block;color:var(--ink);font-family:var(--font-display);margin-bottom:4px}
+.chain.slim li{padding:12px 14px}.chain.slim b{margin:0;font-size:.9rem}
+.sub{font-family:var(--font-display);font-size:1.08rem;font-weight:700;margin:34px 0 14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:12px 18px;text-align:start;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;color:var(--ink-3);font-weight:600;background:var(--panel)}
+tr:last-child td{border-bottom:0}td{color:var(--ink-2)}td:first-child{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:9px;border:1px solid var(--ink-3)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gal .shot{margin:0}.gal img{width:100%;height:auto}
+.fam{display:flex;flex-wrap:wrap;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{--ac:var(--ac-d);border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:var(--r);overflow:hidden;background:var(--bg-2);display:flex;flex-direction:column}
+:root[data-theme="light"] .card{--ac:var(--ac-l)}
+.card img{width:100%;height:auto}
+.card .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .skicker{color:var(--ac);margin-bottom:8px}
+.card h2{font-size:1.18rem}
+.card p{margin:10px 0 18px;color:var(--ink-2);font-size:.92rem;flex:1}
+.card .cta{margin:0}
+@media(max-width:860px){.hgrid,.two,.gal,.cards,.chain{grid-template-columns:minmax(0,1fr)}.chain.slim{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){th,td{padding:10px 11px;font-size:.82rem}}
+:root,:root[data-theme="light"]{--blue:#8A6418;--blue-2:#D0A24C}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <a class="back" href="../index.html#projects"><span class="arr" aria-hidden="true">&#8592;</span> <span data-t="nav.back">Back to portfolio</span></a>
+  <span class="bar-sp"></span>
+  <button class="tbtn" id="lang" type="button">العربية</button>
+  <button class="tbtn" id="theme" type="button" aria-label="Toggle theme">&#9788;</button>
+</div></div>
+
+<main>
+<header class="hero"><div class="wrap hgrid">
+  <div>
+    <div class="eyebrow" data-t="e">Independent work &middot; Sole developer &middot; Since November 2026</div>
+    <h1 data-t="h">Rafeeq: every price has <em>one source</em>.</h1>
+    <p class="lede" data-t="l">An online bookstore listing 19,000+ titles in Egypt. I <b>designed, built and launched</b> it on my own: the storefront, the dashboard, the pricing, the server and the search work.</p>
+    <div class="facts">
+      <span class="fact"><b>19,000+</b> <span data-t="f1">titles listed</span></span>
+      <span class="fact"><b>1,300+</b> <span data-t="f2">automated tests</span></span>
+      <span class="fact"><b>5</b> <span data-t="f3">storefront designs</span></span>
+      <span class="fact"><span data-t="lang">Arabic and English</span></span>
+    </div>
+    <div class="cta"><a class="btn primary" href="https://rafeeqbooks.com/" target="_blank" rel="noopener"><span dir="ltr">rafeeqbooks.com &#8599;</span></a></div>
+  </div>
+  <div class="pics">
+    <img class="desk" src="../assets/img/projects/rafeeq-full.jpg" alt="rafeeqbooks.com home page on desktop" width="1280" height="800" fetchpriority="high">
+    <img class="phone" src="../assets/img/projects/rafeeq-mobile.jpg" alt="rafeeqbooks.com home page on a phone" width="390" height="800">
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="skicker" data-t="k.why">The problem</div><h2 data-t="h.why">A book order looks simple until the discounts meet.</h2>
+  <p class="snote" data-t="p.why">Quantity offers, coupons, points, gift wrapping, shipping zones and free shipping can all touch one order. If each screen works out its own total, the cart and the invoice will disagree one day, and a return makes it worse. I started as an accountant, so I built the money first and the pages around it.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><div class="skicker" data-t="k.how">How it works</div><h2 data-t="h.how">One calculator for the order, another for the return.</h2><p class="snote" data-t="p.how">Every screen shows what the server worked out, in whole pounds, in a fixed order of steps. When the order is confirmed, the total is worked out again from the database.</p></div>
+  <div class="two">
+    <div class="led"><h3 data-t="l1">The order</h3><dl>
+      <div><dt data-t="a1">Three books (200 + 150 + 250)</dt><dd>600</dd></div><div><dt data-t="a2">Quantity discount, 10%</dt><dd dir="ltr">&minus;60</dd></div><div><dt data-t="a3">Shipping</dt><dd>50</dd></div><div><dt data-t="a4">Total</dt><dd>590</dd></div></dl></div>
+    <div class="led"><h3 data-t="l2">The 150 book comes back</h3><dl>
+      <div><dt data-t="b1">Its price</dt><dd>150</dd></div><div><dt data-t="b2">Its stored share of the discount</dt><dd dir="ltr">&minus;15</dd></div><div><dt data-t="b3">Refund</dt><dd>135</dd></div></dl><p data-t="l2p">The discount tier is not worked out again. Each copy gives back the share saved on its own order line, so past figures never move. Shipping is refunded only when the store is at fault.</p></div>
+  </div><p class="cap" data-t="cap">Example figures, to show the method. Amounts in Egyptian pounds.</p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><div class="skicker" data-t="k.dec">Decisions</div><h2 data-t="h.dec">What I chose, and why.</h2></div>
+  <div class="notes">
+    <div class="note"><h3 data-t="n1.h">A book with no copy is still a page</h3><p data-t="n1.p">About 950 titles were priced to order when I last counted. The rest can be requested, so a reader who finds a rare title leaves a request instead of leaving the site.</p></div>
+    <div class="note"><h3 data-t="n2.h">The better discount wins</h3><p data-t="n2.p">When a coupon cannot be combined with the quantity offer, the calculator prices both and gives the customer the cheaper one.</p></div>
+    <div class="note"><h3 data-t="n3.h">Publisher files go through review</h3><p data-t="n3.p">Uploaded lists are read in chunks and wait in a review queue before they reach the shop. If a chunk runs twice, nothing is added twice.</p></div>
+    <div class="note"><h3 data-t="n4.h">Reading guides that stay current</h3><p data-t="n4.p">Guides help readers choose by age, budget or mood. Prices are never typed into the text: they come from the pricing engine when the page opens.</p></div>
+    <div class="note"><h3 data-t="n5.h">Five designs, one store</h3><p data-t="n5.p">The storefront has five designs, with light and dark themes. A visitor downloads only the design on screen.</p></div>
+    <div class="note"><h3 data-t="n6.h">Tests where mistakes cost money</h3><p data-t="n6.p">More than 1,300 automated tests, with checkout, pricing limits, points and returns among the most covered.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><div class="skicker" data-t="k.scr">On screen</div><h2 data-t="h.scr">The storefront</h2></div>
+  <div class="gal">
+    <figure class="shot"><img src="../assets/img/projects/rafeeq-book.jpg" alt="A book page: price, saving and gift wrapping in one place." width="1280" height="800" loading="lazy"><figcaption data-t="s1">A book page: price, saving and gift wrapping in one place.</figcaption></figure>
+    <figure class="shot"><img src="../assets/img/projects/rafeeq-browse.jpg" alt="The full catalogue, with sorting and filters." width="1280" height="800" loading="lazy"><figcaption data-t="s2">The full catalogue, with sorting and filters.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><div class="skicker" data-t="k.t">Under the hood</div><h2 data-t="h.t">The stack</h2>
+  <p class="snote" data-t="n.t">I worked AI-augmented, with Claude Code and Codex. The requirements, design decisions, review and releases are mine.</p></div>
+  <div class="stack">
+    <span class="st"><b>Laravel 12</b> &middot; PHP 8</span>
+    <span class="st"><b>React 19</b> &middot; Inertia.js &middot; TypeScript</span>
+    <span class="st"><b>Tailwind CSS 4</b> &middot; Vite</span>
+    <span class="st"><b>MySQL</b></span>
+    <span class="st"><b>PHPUnit</b></span>
+    <span class="st"><b>cPanel</b> &middot; SSH &middot; Git</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="shead"><div class="skicker" data-t="k.fam">The other stores</div><h2 data-t="h.fam">Same developer, different shoppers.</h2></div>
+  <div class="fam">
+    <a class="btn" href="sumu.html"><span data-t="sumu">Sumu: modest wear</span></a>
+    <a class="btn" href="florea.html"><span data-t="florea">Flor&eacute;a: handmade gifts</span></a>
+    <a class="btn" href="online-stores.html"><span data-t="all">All three stores</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p class="disc" data-t="ft">Figures come from the live sites and the codebases as of December 2026.</p>
+  <p style="margin-top:16px"><a href="../index.html#projects"><span data-t="fb">Back to the rest of the work</span></a></p>
+</div></footer>
+
+<script>
+const T = {
+ "en": {
+  "n1.h": "A book with no copy is still a page",
+  "n1.p": "About 950 titles were priced to order when I last counted. The rest can be requested, so a reader who finds a rare title leaves a request instead of leaving the site.",
+  "n2.h": "The better discount wins",
+  "n2.p": "When a coupon cannot be combined with the quantity offer, the calculator prices both and gives the customer the cheaper one.",
+  "n3.h": "Publisher files go through review",
+  "n3.p": "Uploaded lists are read in chunks and wait in a review queue before they reach the shop. If a chunk runs twice, nothing is added twice.",
+  "n4.h": "Reading guides that stay current",
+  "n4.p": "Guides help readers choose by age, budget or mood. Prices are never typed into the text: they come from the pricing engine when the page opens.",
+  "nav.back": "Back to portfolio",
+  "f1": "titles listed",
+  "f2": "automated tests",
+  "f3": "storefront designs",
+  "k.t": "Under the hood",
+  "h.t": "The stack",
+  "n.t": "I worked AI-augmented, with Claude Code and Codex. The requirements, design decisions, review and releases are mine.",
+  "ft": "Figures come from the live sites and the codebases as of December 2026.",
+  "fb": "Back to the rest of the work",
+  "e": "Independent work &middot; Sole developer &middot; Since November 2026",
+  "lang": "Arabic and English",
+  "k.why": "The problem",
+  "k.how": "How it works",
+  "k.dec": "Decisions",
+  "k.scr": "On screen",
+  "k.fam": "The other stores",
+  "all": "All three stores",
+  "h.fam": "Same developer, different shoppers.",
+  "sumu": "Sumu: modest wear",
+  "florea": "Flor&eacute;a: handmade gifts",
+  "h": "Rafeeq: every price has <em>one source</em>.",
+  "l": "An online bookstore listing 19,000+ titles in Egypt. I <b>designed, built and launched</b> it on my own: the storefront, the dashboard, the pricing, the server and the search work.",
+  "h.why": "A book order looks simple until the discounts meet.",
+  "p.why": "Quantity offers, coupons, points, gift wrapping, shipping zones and free shipping can all touch one order. If each screen works out its own total, the cart and the invoice will disagree one day, and a return makes it worse. I started as an accountant, so I built the money first and the pages around it.",
+  "h.how": "One calculator for the order, another for the return.",
+  "p.how": "Every screen shows what the server worked out, in whole pounds, in a fixed order of steps. When the order is confirmed, the total is worked out again from the database.",
+  "l1": "The order",
+  "a1": "Three books (200 + 150 + 250)",
+  "a2": "Quantity discount, 10%",
+  "a3": "Shipping",
+  "a4": "Total",
+  "l2": "The 150 book comes back",
+  "b1": "Its price",
+  "b2": "Its stored share of the discount",
+  "b3": "Refund",
+  "l2p": "The discount tier is not worked out again. Each copy gives back the share saved on its own order line, so past figures never move. Shipping is refunded only when the store is at fault.",
+  "cap": "Example figures, to show the method. Amounts in Egyptian pounds.",
+  "h.dec": "What I chose, and why.",
+  "n5.h": "Five designs, one store",
+  "n5.p": "The storefront has five designs, with light and dark themes. A visitor downloads only the design on screen.",
+  "n6.h": "Tests where mistakes cost money",
+  "n6.p": "More than 1,300 automated tests, with checkout, pricing limits, points and returns among the most covered.",
+  "h.scr": "The storefront",
+  "s1": "A book page: price, saving and gift wrapping in one place.",
+  "s2": "The full catalogue, with sorting and filters."
+ },
+ "ar": {
+  "n1.h": "الكتاب غير المتوفر له صفحة أيضاً",
+  "n1.p": "كان نحو 950 عنواناً مسعّراً للطلب المباشر عند آخر حصر، والباقي متاح بالطلب. فمن يجد عنواناً نادراً يترك طلبه بدلاً من مغادرة الموقع.",
+  "n2.h": "الخصم الأفضل للعميل هو المطبَّق",
+  "n2.p": "إذا كان الكوبون لا يُجمع مع عرض الكمية، تحسب الحاسبة الاثنين وتعطي العميل الأوفر.",
+  "n3.h": "ملفات الناشرين تمر بالمراجعة",
+  "n3.p": "تُقرأ القوائم المرفوعة على دفعات وتنتظر في قائمة مراجعة قبل ظهورها في المتجر. ولو تكرر تشغيل دفعة فلن يُضاف شيء مرتين.",
+  "n4.h": "أدلة قراءة لا تتقادم أسعارها",
+  "n4.p": "تساعد الأدلة القارئ على الاختيار حسب العمر أو الميزانية أو المزاج. ولا يُكتب السعر داخل النص أبداً، بل يأتي من محرك التسعير عند فتح الصفحة.",
+  "nav.back": "العودة إلى الأعمال",
+  "f1": "عنوان معروض",
+  "f2": "اختبار آلي",
+  "f3": "تصميمات للمتجر",
+  "k.t": "التقنيات",
+  "h.t": "الأدوات المستخدمة",
+  "n.t": "عملت بأسلوب مدعوم بالذكاء الاصطناعي عبر Claude Code وCodex، وتولّيت المتطلبات وقرارات التصميم والمراجعة والنشر.",
+  "ft": "الأرقام من المواقع المباشرة والكود كما في ديسمبر 2026.",
+  "fb": "العودة إلى بقية الأعمال",
+  "e": "عمل مستقل &middot; المطوّر الوحيد &middot; منذ نوفمبر 2026",
+  "lang": "عربي وإنجليزي",
+  "k.why": "المشكلة",
+  "k.how": "كيف يعمل",
+  "k.dec": "قرارات التنفيذ",
+  "k.scr": "من الشاشات",
+  "k.fam": "بقية المتاجر",
+  "all": "المتاجر الثلاثة",
+  "h.fam": "مطوّر واحد، ولكل متجر عميله.",
+  "sumu": "سُمو: زي شرعي",
+  "florea": "فلوريا: هدايا يدوية",
+  "h": "رفيق: لكل سعر <em>مصدر واحد</em>.",
+  "l": "متجر كتب إلكتروني في مصر يعرض أكثر من 19,000 عنوان. <b>صمّمته ونفّذته وأطلقته</b> بمفردي: واجهة المتجر ولوحة التحكم والتسعير والخادم والظهور في البحث.",
+  "h.why": "طلب الكتب يبدو بسيطاً حتى تجتمع الخصومات.",
+  "p.why": "عروض الكمية والكوبونات والنقاط والتغليف ومناطق الشحن والشحن المجاني قد تجتمع كلها في طلب واحد. ولو حسبت كل شاشة إجماليها بنفسها، فستختلف السلة عن الفاتورة يوماً ما، ويزيد المرتجع الأمر تعقيداً. بدأت مسيرتي محاسباً، فبنيت الحسابات أولاً ثم الصفحات حولها.",
+  "h.how": "حاسبة للطلب، وأخرى للمرتجع.",
+  "p.how": "كل شاشة تعرض ما حسبه الخادم، بجنيهات صحيحة دون كسور وبترتيب ثابت للخطوات. وعند تأكيد الطلب يُحسب الإجمالي من جديد من قاعدة البيانات.",
+  "l1": "الطلب",
+  "a1": "ثلاثة كتب (200 + 150 + 250)",
+  "a2": "خصم الكمية 10%",
+  "a3": "الشحن",
+  "a4": "الإجمالي",
+  "l2": "إرجاع كتاب الـ150",
+  "b1": "سعره",
+  "b2": "نصيبه المحفوظ من الخصم",
+  "b3": "المبلغ المسترد",
+  "l2p": "لا تُحسب شريحة الخصم من جديد. كل نسخة تُرجع نصيبها المحفوظ في سطر الطلب، فلا تتغير أرقام الماضي. ولا يُرد الشحن إلا إذا كان الخطأ من المتجر.",
+  "cap": "أرقام توضيحية لشرح الطريقة، بالجنيه المصري.",
+  "h.dec": "ما اخترته، ولماذا.",
+  "n5.h": "خمسة تصميمات لمتجر واحد",
+  "n5.p": "للواجهة خمسة تصميمات، مع وضع فاتح وداكن. ولا يحمّل الزائر إلا التصميم المعروض أمامه.",
+  "n6.h": "الاختبارات حيث يكلّف الخطأ مالاً",
+  "n6.p": "أكثر من 1,300 اختبار آلي، ومن أكثر ما تغطيه إتمام الطلب وحدود التسعير والنقاط والمرتجعات.",
+  "h.scr": "واجهة المتجر",
+  "s1": "صفحة الكتاب: السعر والتوفير والتغليف في مكان واحد.",
+  "s2": "الكتالوج كاملاً، مع الترتيب والتصفية."
+ }
+};
+let lang = 'en';
+const root = document.documentElement, langBtn = document.getElementById('lang'), theme = document.getElementById('theme');
+function setLang(l){
+  lang = l;
+  root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = T[l][e.dataset.t]; });
+  document.querySelector('.arr').innerHTML = l === 'ar' ? '&#8594;' : '&#8592;';
+  langBtn.textContent = l === 'ar' ? 'English' : 'العربية';
+}
+function setTheme(t){
+  root.setAttribute('data-theme', t);
+  theme.innerHTML = t === 'dark' ? '&#9788;' : '&#9790;';
+}
+const keep = (k, v) => { try { localStorage.setItem(k, v); } catch(e){} };
+langBtn.addEventListener('click', () => { setLang(lang === 'en' ? 'ar' : 'en'); keep('portfolio-lang', lang); });
+theme.addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setTheme(t); keep('portfolio-theme', t); });
+try {
+  const st = localStorage.getItem('portfolio-theme'); if (st) setTheme(st);
+  if (localStorage.getItem('portfolio-lang') === 'ar') setLang('ar');
+} catch(e){}
+</script>
+</body>
+</html>

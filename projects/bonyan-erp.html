@@ -169,13 +169,13 @@ footer a{color:var(--blue-2)}
 <header class="hero"><div class="wrap">
   <div class="eyebrow" data-t="hero.eyebrow">Bonyan ERP &middot; SaaS product &middot; Software Engineer</div>
   <h1 data-t="hero.h1">An ERP whose books an <em>auditor</em> can read.</h1>
-  <p class="lede" data-t="hero.lede">Bonyan is a multi-tenant SaaS ERP for project-based companies &mdash; contracting, finishing and fit-out firms that need to know which project makes money. I built its foundation, <b>Loom ERP</b>, from scratch, and its public website, <b>bonyan-erp.com</b>; today I <b>keep building it, from the interface to the database</b>. Its accounting core was designed by the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.</p>
+  <p class="lede" data-t="hero.lede">Bonyan is a multi-tenant SaaS ERP for project-based companies &mdash; contracting, finishing, fit-out and real-estate firms that need to know which project makes money. It is the largest system I have worked on. I built its foundation, <b>Loom ERP</b>, from scratch, and today I <b>keep building it with a small team, from the interface to the database</b>. I designed its accounting core with the eye of the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.</p>
   <div class="facts">
     <span class="fact"><b>160+</b> <span data-t="f.tenants">company workspaces</span></span>
-    <span class="fact"><b>75</b> <span data-t="f.accounts">accounts in the seed chart</span></span>
-    <span class="fact"><b>~50</b> <span data-t="f.rules">automatic posting roles</span></span>
-    <span class="fact"><b>172</b> <span data-t="f.perms">permission flags</span></span>
-    <span class="fact"><b>47</b> <span data-t="f.reports">PDF &amp; Excel reports</span></span>
+    <span class="fact"><b>88</b> <span data-t="f.accounts">accounts in the starting chart</span></span>
+    <span class="fact"><b>50+</b> <span data-t="f.rules">accounts wired to automatic posting</span></span>
+    <span class="fact"><b>400+</b> <span data-t="f.perms">permission flags</span></span>
+    <span class="fact"><b>70+</b> <span data-t="f.reports">printable reports &amp; documents</span></span>
     <span class="fact"><b>8 &rarr; 21</b> <span data-t="f.ng">Angular upgrade</span></span>
   </div>
   <div class="cta">
@@ -195,7 +195,7 @@ footer a{color:var(--blue-2)}
   <div class="shead">
     <div class="skicker" data-t="k.ledger">The signature feature</div>
     <h2 data-t="h.ledger">Pick a business event. Watch the ledger post it.</h2>
-    <p class="snote" data-t="n.ledger">Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry from about fifty mapped posting roles. The source document stays the single source of truth; the ledger is a projection of it, so the two can never disagree.</p>
+    <p class="snote" data-t="n.ledger">Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry through more than fifty accounting roles mapped to the chart. The source document stays the single source of truth and the ledger is built from it, so there is no second set of numbers to keep in step.</p>
   </div>
   <div class="events" id="evBtns" role="group" aria-label="Business events"></div>
   <div class="lx">
@@ -209,7 +209,7 @@ footer a{color:var(--blue-2)}
       <div class="bal" id="evBal"></div>
     </div>
     <div class="card">
-      <div class="card-h"><span data-t="t.chart">Chart of accounts</span><span data-t="t.depth">5 levels &middot; 5 roots</span></div>
+      <div class="card-h"><span data-t="t.chart">Chart of accounts</span><span data-t="t.depth">up to 5 levels &middot; 5 roots</span></div>
       <div class="tree"><ul id="coa"></ul></div>
     </div>
   </div>
@@ -222,11 +222,11 @@ footer a{color:var(--blue-2)}
     <h2 data-t="h.acc">Decisions that come from having closed the books myself.</h2>
   </div>
   <div class="notes">
-    <div class="note"><h3 data-t="a1.h">A tree, not a list</h3><p data-t="a1.p">The chart of accounts is a five-level tree under five roots &mdash; assets, liabilities, equity, revenue, expenses. Children inherit their root&rsquo;s type, codes extend the parent&rsquo;s code, and contra accounts carry their own normal side: partner withdrawals sit in equity with a <em>debit</em> nature, the doubtful-debts allowance in assets with a <em>credit</em> one.</p></div>
-    <div class="note"><h3 data-t="a2.h">Nothing hides in suspense</h3><p data-t="a2.p">Anything that cannot be mapped cleanly lands in suspense account <code>1901</code> &mdash; and automated probes fail the build if it is not empty. Parity tests compare every report against the ledger, so the trial balance and the project-profit screen can never tell different stories.</p></div>
-    <div class="note"><h3 data-t="a3.h">Closed means closed</h3><p data-t="a3.p">Months lock. A closed month is frozen as a snapshot protected by a hash chain, so any later change is detectable. Reopening creates a numbered revision instead of silently rewriting history, and year-end close moves the result to retained earnings in one atomic step.</p></div>
+    <div class="note"><h3 data-t="a1.h">A tree, not a list</h3><p data-t="a1.p">The chart of accounts is a tree of up to five levels under five roots &mdash; assets, liabilities, equity, revenue, expenses. Children inherit their root&rsquo;s type, and contra accounts carry their own normal side: partner withdrawals sit in equity with a <em>debit</em> nature, the doubtful-debts allowance in assets with a <em>credit</em> one.</p></div>
+    <div class="note"><h3 data-t="a2.h">Nothing hides in suspense</h3><p data-t="a2.p">Anything that cannot be mapped cleanly lands in suspense account <code>1901</code>, where it can be seen, and automated probes flag it if it is not empty. Parity checks compare the reports with the ledger, so a gap between the trial balance and the project-profit screen shows up in testing rather than at a client&rsquo;s year-end.</p></div>
+    <div class="note"><h3 data-t="a3.h">Closed means closed</h3><p data-t="a3.p">Months lock. A closed month is frozen as a snapshot linked to the month before it by a hash chain, so an integrity check can catch a later change. Reopening creates a numbered revision instead of silently rewriting history, and year-end close moves the result to retained earnings in one atomic step.</p></div>
     <div class="note"><h3 data-t="a4.h">Posted entries are reversed, never edited</h3><p data-t="a4.p">Manual journal entries move from draft to posted. After that the only way to correct one is a reversing entry &mdash; exactly the audit trail I used to ask clients for.</p></div>
-    <div class="note"><h3 data-t="a5.h">Standards, not shortcuts</h3><p data-t="a5.p">Fixed assets follow IAS 16 and IAS 36: straight-line and declining-balance depreciation, revaluations, impairment and its reversal, disposal with gain or loss. Inventory follows IAS 2 with a moving weighted-average cost per item per warehouse.</p></div>
+    <div class="note"><h3 data-t="a5.h">Standards, not shortcuts</h3><p data-t="a5.p">Fixed assets are modelled on IAS 16 and IAS 36: straight-line and declining-balance depreciation, revaluations, impairment and its reversal, disposal with gain or loss. Inventory uses the IAS 2 weighted-average method, with a moving cost per item per warehouse.</p></div>
     <div class="note"><h3 data-t="a6.h">Procure-to-pay that reconciles</h3><p data-t="a6.p">Purchase requests, orders, receipts and supplier bills are settled by three-way matching through a goods-received-not-invoiced account (<code>2107</code>), with retentions, credit notes, input VAT and withholding handled on the way.</p></div>
   </div>
 </div></section>
@@ -238,32 +238,48 @@ footer a{color:var(--blue-2)}
   </figure>
 </div>
 
+<section id="modules"><div class="wrap">
+ <div class="shead">
+  <div class="skicker" data-t="k.mods">Beyond accounting</div>
+  <h2 data-t="h.mods">One system, from the first call to the final payment.</h2>
+  <p class="snote" data-t="n.mods">The modules I have spent most of the last months on. Each one posts to the same ledger or feeds the same project, so nothing has to be typed twice.</p>
+ </div>
+ <div class="notes">
+   <div class="note"><h3 data-t="m1.h">Sales and CRM</h3><p data-t="m1.p">An opportunity board from the first enquiry: follow-ups, visits, quotations built from the BOQ, attachments, and a handover that turns a won deal into a project with its collection plan.</p></div>
+   <div class="note"><h3 data-t="m2.h">Real estate</h3><p data-t="m2.p">Units matched to client requests, sale and lease deals, instalments and cheques, rent invoices, and property management with owner settlements.</p></div>
+   <div class="note"><h3 data-t="m3.h">Purchasing that follows reality</h3><p data-t="m3.p">Ask several suppliers for prices and compare their offers, split one request across several orders, receive in parts and pay in parts, with every edit to an approved order kept on record.</p></div>
+   <div class="note"><h3 data-t="m4.h">HR and payroll</h3><p data-t="m4.p">On-site check-in from the phone, shifts, leave and advances, clear payslips, bank files, final settlements, and a separate section for site workers and crews.</p></div>
+   <div class="note"><h3 data-t="m5.h">Project timeline</h3><p data-t="m5.p">A plan you read at a glance and edit by dragging: which item is late, what it pushes back, and when the project will be delivered.</p></div>
+   <div class="note"><h3 data-t="m6.h">Inventory and equipment</h3><p data-t="m6.p">Warehouses, counts and stock vouchers, tools in employees&rsquo; custody, and owned or rented equipment whose cost lands on the project that used it.</p></div>
+ </div>
+</div></section>
+
 <section><div class="wrap">
   <div class="shead">
     <div class="skicker" data-t="k.lead">Building the product</div>
     <h2 data-t="h.lead">From the first line of Loom to the Bonyan of today.</h2>
   </div>
   <div class="notes">
-    <div class="note"><h3 data-t="l1.h">Built the foundation from scratch</h3><p data-t="l1.p">Loom ERP &mdash; projects, BOQ items, contractors, custodies, vouchers, HR &mdash; was my build from an empty repository. Bonyan grew out of it, and I have since added the general ledger, financial statements, fixed assets, inventory, purchasing, payroll accruals, project taxes and the AI gateway.</p></div>
+    <div class="note"><h3 data-t="l1.h">Built the foundation from scratch</h3><p data-t="l1.p">Loom ERP &mdash; projects, BOQ items, contractors, custodies, vouchers, HR &mdash; started as my build from an empty repository, and Bonyan grew out of it. Since then I have designed and written most of the general ledger, financial statements, fixed assets, inventory, purchasing, payroll, project taxes and the AI gateway.</p></div>
     <div class="note"><h3 data-t="l2.h">Built around how customers work</h3><p data-t="l2.p">Features start with subscribers: I talk to owners and accountants directly and turn their requests into specs. No two contracting firms work alike, so features usually ship as per-company options &mdash; cash or accrual reporting, per-project tax rules, permission profiles &mdash; not one fixed workflow. Big designs are reviewed adversarially before merge; releases ship through one ordered command: backup, tenant migrations, deploy.</p></div>
-    <div class="note"><h3 data-t="l3.h">Faster, without breaking a route</h3><p data-t="l3.p">I upgraded the frontend from Angular 8 to 21 in thirteen incremental steps, keeping every route working at each one &mdash; 231 components and 83 services carried forward onto a faster, lighter build. Speed and usability fixes since then come straight from where users get stuck.</p></div>
-    <div class="note"><h3 data-t="l4.h">AI agents with a seatbelt</h3><p data-t="l4.p">An MCP gateway lets Claude or ChatGPT work inside a company&rsquo;s workspace: OAuth 2.0 with PKCE, 24 scopes, around 68 tools &mdash; and a human approval step before anything that deletes, approves or pays.</p></div>
-    <div class="note"><h3 data-t="l5.h">One database per company</h3><p data-t="l5.p">Every tenant gets its own MySQL database, resolved from its subdomain and provisioned by a queued job from a schema template plus 122 numbered migrations. A full export and restore runs through a shadow database with an atomic swap.</p></div>
-    <div class="note"><h3 data-t="l6.h">Tested like money depends on it</h3><p data-t="l6.p">Backend parity tests and report probes, PHPUnit on the SaaS layer, and 194 frontend spec files with about 1,800 test cases &mdash; most of the ledger, inventory and report tests are mine.</p></div>
+    <div class="note"><h3 data-t="l3.h">Faster, without breaking a route</h3><p data-t="l3.p">I upgraded the frontend from Angular 8 to 21 in thirteen incremental steps, checking the routes at each one &mdash; 231 components and 83 services carried forward at the time. The app has since grown past 700 components on the new version, and speed and usability fixes come straight from where users get stuck.</p></div>
+    <div class="note"><h3 data-t="l4.h">AI agents with a seatbelt</h3><p data-t="l4.p">I built an MCP gateway that lets ChatGPT or Claude work inside a company&rsquo;s workspace: OAuth 2.0 with PKCE, 34 permission scopes and about 155 tools, each one re-checked against the user&rsquo;s live permissions. Deleting and paying always wait for a person; a manager can allow voucher approvals automatically, up to a limit they set.</p></div>
+    <div class="note"><h3 data-t="l5.h">One database per company</h3><p data-t="l5.p">Every tenant gets its own MySQL database, resolved from its subdomain and provisioned by a queued job from a schema template plus about 300 numbered migrations. A full export and restore runs through a shadow database with an atomic swap.</p></div>
+    <div class="note"><h3 data-t="l6.h">Tested like money depends on it</h3><p data-t="l6.p">About 640 backend test files and 80+ report probes, plus 560 frontend spec files with nearly 6,000 test cases. I wrote most of them, including the ledger, inventory and report checks.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="shead">
     <div class="skicker" data-t="k.saas">The website</div>
-    <h2 data-t="h.saas">bonyan-erp.com &mdash; where every customer starts.</h2>
-    <p class="snote" data-t="n.saas">I also built the product&rsquo;s public website: the first thing a contracting company sees, and the page that turns a visitor into a trial.</p>
+    <h2 data-t="h.saas">bonyan-erp.com &mdash; where customers start.</h2>
+    <p class="snote" data-t="n.saas">The product&rsquo;s public website is team work, and I built a large part of it: the module pricing and plan builder, the screen previews, the &ldquo;What&rsquo;s new&rdquo; page and parts of the landing page.</p>
   </div>
   <div class="notes">
     <div class="note"><h3 data-t="s1.h">Arabic and English, properly</h3><p data-t="s1.p">Next.js with next-intl and a true RTL layout, so the Arabic site is a first-class site rather than a translated one.</p></div>
-    <div class="note"><h3 data-t="s2.h">Shows the real product</h3><p data-t="s2.p">A narrated tour of the live system and high-resolution captures of the dashboard, treasury and financial reports &mdash; no mock-ups.</p></div>
-    <div class="note"><h3 data-t="s3.h">Pricing that answers questions</h3><p data-t="s3.p">Cloud or self-hosted, monthly or yearly, with the local payment options spelled out &mdash; then a 14-day free trial with no card.</p></div>
-    <div class="note"><h3 data-t="s4.h">A public &ldquo;What&rsquo;s new&rdquo;</h3><p data-t="s4.p">Every release is published to a changelog on the site, so subscribers see the product moving &mdash; and the requests they sent turning into features.</p></div>
+    <div class="note"><h3 data-t="s2.h">Shows the real product</h3><p data-t="s2.p">Annotated previews of each module before subscribing, and high-resolution captures of the dashboard, treasury and financial reports &mdash; taken from the real system with demo data.</p></div>
+    <div class="note"><h3 data-t="s3.h">Pricing that answers questions</h3><p data-t="s3.p">Customers pick the modules and levels they need, monthly or yearly, and see the total as they build it. There is a free plan to start with, and a 14-day trial of any module with no card.</p></div>
+    <div class="note"><h3 data-t="s4.h">A public &ldquo;What&rsquo;s new&rdquo;</h3><p data-t="s4.p">The releases that matter to customers are published in both languages, most with a short video from the system, so subscribers see their requests turn into features.</p></div>
   </div>
 </div></section>
 
@@ -288,7 +304,7 @@ footer a{color:var(--blue-2)}
 </main>
 
 <footer><div class="wrap">
-  <p class="disc" data-t="foot.disc">Bonyan ERP is a commercial product of It Plus Programming Solutions. Figures on this page come from the codebase and its git history as of October 2026; the workspace count includes trial and demo companies.</p>
+  <p class="disc" data-t="foot.disc">Bonyan ERP is a commercial product of It Plus Programming Solutions. Figures on this page come from the codebase and its git history as of December 2026; the workspace count includes trial and demo companies.</p>
   <p style="margin-top:16px"><a href="../index.html#projects" data-t="foot.back">&#8592; Back to the rest of the work</a></p>
 </div></footer>
 
@@ -376,72 +392,87 @@ const T = {
   'nav.back':['Back to portfolio','رجوع للبورتفوليو'],
   'hero.eyebrow':['Bonyan ERP &middot; SaaS product &middot; Software Engineer','بنيان ERP &middot; منتج SaaS &middot; مهندس برمجيات'],
   'hero.h1':['An ERP whose books an <em>auditor</em> can read.','نظام ERP يستطيع <em>المراجع</em> أن يقرأ دفاتره.'],
-  'hero.lede':['Bonyan is a multi-tenant SaaS ERP for project-based companies &mdash; contracting, finishing and fit-out firms that need to know which project makes money. I built its foundation, <b>Loom ERP</b>, from scratch, and its public website, <b>bonyan-erp.com</b>; today I <b>keep building it, from the interface to the database</b>. Its accounting core was designed by the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.','بنيان نظام ERP سحابي متعدد الشركات للشركات القائمة على المشاريع &mdash; شركات المقاولات والتشطيبات التي تحتاج أن تعرف أي مشروع يربح. بنيت أساسه، <b>Loom ERP</b>، من الصفر، وموقعه التعريفي <b>bonyan-erp.com</b>، واليوم <b>أواصل تطويره من الواجهة إلى قاعدة البيانات</b>. وصمّمت قلبه المحاسبي بعين المحاسب الذي كنته: <b>بكالوريوس تجارة شعبة محاسبة</b> وعامان في المراجعة والضرائب قبل أن أكتب كوداً في الإنتاج.'],
+  'hero.lede':['Bonyan is a multi-tenant SaaS ERP for project-based companies &mdash; contracting, finishing, fit-out and real-estate firms that need to know which project makes money. It is the largest system I have worked on. I built its foundation, <b>Loom ERP</b>, from scratch, and today I <b>keep building it with a small team, from the interface to the database</b>. I designed its accounting core with the eye of the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.','بنيان نظام ERP سحابي متعدد الشركات للشركات القائمة على المشاريع &mdash; شركات المقاولات والتشطيبات والعقارات التي تحتاج أن تعرف أي مشروع يربح. وهو أكبر نظام عملت عليه. بنيت أساسه، <b>Loom ERP</b>، من الصفر، واليوم <b>أواصل تطويره ضمن فريق صغير، من الواجهة إلى قاعدة البيانات</b>. وصمّمت قلبه المحاسبي بعين المحاسب الذي كنته: <b>بكالوريوس تجارة شعبة محاسبة</b> وعامان في المراجعة والضرائب قبل أن أكتب كوداً في الإنتاج.'],
   'f.tenants':['company workspaces','مساحة عمل لشركات'],
-  'f.accounts':['accounts in the seed chart','حساباً في الشجرة الأساسية'],
-  'f.rules':['automatic posting roles','قاعدة ترحيل تلقائي'],
+  'f.accounts':['accounts in the starting chart','حساباً في الشجرة الأساسية'],
+  'f.rules':['accounts wired to automatic posting','دور محاسبي مربوط بالترحيل التلقائي'],
   'f.perms':['permission flags','صلاحية تفصيلية'],
-  'f.reports':['PDF &amp; Excel reports','تقرير PDF وExcel'],
+  'f.reports':['printable reports &amp; documents','تقرير ومستند للطباعة'],
   'f.ng':['Angular upgrade','ترقية Angular'],
   'cta.live':['Visit bonyan-erp.com','زيارة bonyan-erp.com'],
   'cta.try':['Try the ledger explorer &#8595;','جرّب مستكشف القيود &#8595;'],
   'cap.dash':['The owner dashboard: treasury, collections, billed-but-uncollected, actual vs. expected profit and a 12-week cash flow &mdash; all read from the same ledger.','لوحة المالك: الخزينة والتحصيلات والمفوتر غير المحصّل والربح الفعلي مقابل المتوقع وتدفق نقدي لاثني عشر أسبوعاً &mdash; كلها من نفس الأستاذ العام.'],
   'k.ledger':['The signature feature','الميزة الأبرز'],
   'h.ledger':['Pick a business event. Watch the ledger post it.','اختر عملية، وشاهد الأستاذ العام يرحّلها.'],
-  'n.ledger':['Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry from about fifty mapped posting roles. The source document stays the single source of truth; the ledger is a projection of it, so the two can never disagree.','المستخدم لا يكتب قيوداً في عمله اليومي. يسجّل ما حدث &mdash; مستخلص أو فاتورة مقاول أو إذن استلام &mdash; وبنيان يشتق القيد المزدوج من نحو خمسين قاعدة ترحيل مربوطة بالحسابات. المستند الأصلي يظل مصدر الحقيقة الوحيد، والأستاذ العام إسقاط له، فلا يمكن أن يختلفا.'],
+  'n.ledger':['Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry through more than fifty accounting roles mapped to the chart. The source document stays the single source of truth and the ledger is built from it, so there is no second set of numbers to keep in step.','المستخدم لا يكتب قيوداً في عمله اليومي. يسجّل ما حدث &mdash; مستخلص أو فاتورة مقاول أو إذن استلام &mdash; وبنيان يشتق القيد المزدوج من أكثر من خمسين دوراً محاسبياً مربوطاً بالشجرة. المستند الأصلي يظل مصدر الحقيقة الوحيد، والأستاذ العام يُبنى منه، فلا توجد مجموعة أرقام ثانية تحتاج إلى مطابقة يدوية.'],
   't.entry':['Journal entry','قيد اليومية'],
   't.code':['Code','الكود'],
   't.acct':['Account','الحساب'],
   't.dr':['Debit','مدين'],
   't.cr':['Credit','دائن'],
   't.chart':['Chart of accounts','شجرة الحسابات'],
-  't.depth':['5 levels &middot; 5 roots','5 مستويات &middot; 5 جذور'],
+  't.depth':['up to 5 levels &middot; 5 roots','حتى 5 مستويات &middot; 5 جذور'],
   'n.fine':['Account codes and names are the real seed chart every new Bonyan tenant starts with (shortened here). Amounts are illustrative; tax rates and payroll deductions are configured per company.','أكواد الحسابات وأسماؤها هي الشجرة الأساسية الحقيقية التي تبدأ بها كل شركة جديدة على بنيان (مختصرة هنا). المبالغ توضيحية، ونسب الضرائب واستقطاعات الرواتب تُضبط لكل شركة.'],
   'k.acc':['Why an accountant built it','لماذا بناه محاسب'],
   'h.acc':['Decisions that come from having closed the books myself.','قرارات تأتي من أنني أقفلت الدفاتر بنفسي من قبل.'],
   'a1.h':['A tree, not a list','شجرة لا قائمة'],
-  'a1.p':['The chart of accounts is a five-level tree under five roots &mdash; assets, liabilities, equity, revenue, expenses. Children inherit their root&rsquo;s type, codes extend the parent&rsquo;s code, and contra accounts carry their own normal side: partner withdrawals sit in equity with a <em>debit</em> nature, the doubtful-debts allowance in assets with a <em>credit</em> one.','شجرة الحسابات خمسة مستويات تحت خمسة جذور &mdash; الأصول والالتزامات وحقوق الملكية والإيرادات والمصروفات. الفروع ترث نوع الجذر، والأكواد تمتد من كود الأب، والحسابات المقابلة لها طبيعتها الخاصة: مسحوبات الشركاء ضمن حقوق الملكية بطبيعة <em>مدينة</em>، ومخصص الديون المشكوك فيها ضمن الأصول بطبيعة <em>دائنة</em>.'],
+  'a1.p':['The chart of accounts is a tree of up to five levels under five roots &mdash; assets, liabilities, equity, revenue, expenses. Children inherit their root&rsquo;s type, and contra accounts carry their own normal side: partner withdrawals sit in equity with a <em>debit</em> nature, the doubtful-debts allowance in assets with a <em>credit</em> one.','شجرة الحسابات تمتد حتى خمسة مستويات تحت خمسة جذور &mdash; الأصول والالتزامات وحقوق الملكية والإيرادات والمصروفات. الفروع ترث نوع الجذر، والحسابات المقابلة لها طبيعتها الخاصة: مسحوبات الشركاء ضمن حقوق الملكية بطبيعة <em>مدينة</em>، ومخصص الديون المشكوك فيها ضمن الأصول بطبيعة <em>دائنة</em>.'],
   'a2.h':['Nothing hides in suspense','لا شيء يختبئ في الحساب المعلّق'],
-  'a2.p':['Anything that cannot be mapped cleanly lands in suspense account <code>1901</code> &mdash; and automated probes fail the build if it is not empty. Parity tests compare every report against the ledger, so the trial balance and the project-profit screen can never tell different stories.','أي حركة لا تُربط بوضوح تذهب إلى الحساب المعلّق <code>1901</code> &mdash; والاختبارات الآلية تفشل إن لم يكن صفراً. واختبارات التطابق تقارن كل تقرير بالأستاذ العام، فلا يمكن أن يحكي ميزان المراجعة وشاشة ربحية المشروع قصتين مختلفتين.'],
+  'a2.p':['Anything that cannot be mapped cleanly lands in suspense account <code>1901</code>, where it can be seen, and automated probes flag it if it is not empty. Parity checks compare the reports with the ledger, so a gap between the trial balance and the project-profit screen shows up in testing rather than at a client&rsquo;s year-end.','أي حركة لا تُربط بوضوح تذهب إلى الحساب المعلّق <code>1901</code> حيث يراها الجميع، والفحوص الآلية تنبّه إن لم يكن صفراً. واختبارات التطابق تقارن التقارير بالأستاذ العام، فأي فرق بين ميزان المراجعة وشاشة ربحية المشروع يظهر أثناء الاختبار لا عند إقفال سنة العميل.'],
   'a3.h':['Closed means closed','المقفل مقفل'],
-  'a3.p':['Months lock. A closed month is frozen as a snapshot protected by a hash chain, so any later change is detectable. Reopening creates a numbered revision instead of silently rewriting history, and year-end close moves the result to retained earnings in one atomic step.','الشهور تُقفل. الشهر المقفل يُجمَّد في لقطة محمية بسلسلة تجزئة، فأي تغيير لاحق يُكتشف. وإعادة الفتح تُنشئ مراجعة مرقّمة بدل إعادة كتابة التاريخ بصمت، وإقفال نهاية السنة يرحّل النتيجة إلى الأرباح المرحّلة في خطوة واحدة متكاملة.'],
+  'a3.p':['Months lock. A closed month is frozen as a snapshot linked to the month before it by a hash chain, so an integrity check can catch a later change. Reopening creates a numbered revision instead of silently rewriting history, and year-end close moves the result to retained earnings in one atomic step.','الشهور تُقفل. الشهر المقفل يُجمَّد في لقطة مرتبطة بالشهر السابق له بسلسلة تجزئة، فيكشف فحص السلامة أي تغيير لاحق. وإعادة الفتح تُنشئ مراجعة مرقّمة بدل إعادة كتابة التاريخ بصمت، وإقفال نهاية السنة يرحّل النتيجة إلى الأرباح المرحّلة في خطوة واحدة متكاملة.'],
   'a4.h':['Posted entries are reversed, never edited','القيد المرحَّل يُعكس ولا يُعدَّل'],
   'a4.p':['Manual journal entries move from draft to posted. After that the only way to correct one is a reversing entry &mdash; exactly the audit trail I used to ask clients for.','القيود اليدوية تنتقل من مسودة إلى مرحَّل، وبعدها الطريقة الوحيدة للتصحيح هي قيد عكسي &mdash; نفس مسار المراجعة الذي كنت أطلبه من العملاء.'],
   'a5.h':['Standards, not shortcuts','معايير لا اختصارات'],
-  'a5.p':['Fixed assets follow IAS 16 and IAS 36: straight-line and declining-balance depreciation, revaluations, impairment and its reversal, disposal with gain or loss. Inventory follows IAS 2 with a moving weighted-average cost per item per warehouse.','الأصول الثابتة وفق IAS 16 وIAS 36: إهلاك بالقسط الثابت والمتناقص، ومراجعات، واضمحلال وعكسه، واستبعاد بربح أو خسارة. والمخزون وفق IAS 2 بمتوسط مرجّح متحرك لكل صنف في كل مخزن.'],
+  'a5.p':['Fixed assets are modelled on IAS 16 and IAS 36: straight-line and declining-balance depreciation, revaluations, impairment and its reversal, disposal with gain or loss. Inventory uses the IAS 2 weighted-average method, with a moving cost per item per warehouse.','الأصول الثابتة مصمّمة على أساس IAS 16 وIAS 36: إهلاك بالقسط الثابت والمتناقص، وإعادة تقييم، واضمحلال وعكسه، واستبعاد بربح أو خسارة. والمخزون بطريقة المتوسط المرجّح في IAS 2، بتكلفة متحركة لكل صنف في كل مخزن.'],
   'a6.h':['Procure-to-pay that reconciles','دورة مشتريات تتطابق'],
   'a6.p':['Purchase requests, orders, receipts and supplier bills are settled by three-way matching through a goods-received-not-invoiced account (<code>2107</code>), with retentions, credit notes, input VAT and withholding handled on the way.','طلبات الشراء وأوامره والاستلامات وفواتير الموردين تُسوّى بالمطابقة الثلاثية عبر حساب المشتريات المستلمة غير المفوترة (<code>2107</code>)، مع المحتجزات والإشعارات الدائنة وضريبة المدخلات والخصم من المنبع.'],
   'cap.fin':['Financial reports: income statement next to per-project profitability, exportable to PDF or Excel. Balance sheet, cash flow, equity changes, trial balance and aging sit one tab away.','التقارير المالية: قائمة الدخل بجوار ربحية كل مشروع، مع تصدير PDF وExcel. والميزانية والتدفقات النقدية والتغير في حقوق الملكية وميزان المراجعة وأعمار الديون على بُعد تبويب واحد.'],
+  'k.mods':['Beyond accounting','أبعد من المحاسبة'],
+  'h.mods':['One system, from the first call to the final payment.','نظام واحد، من أول مكالمة إلى آخر دفعة.'],
+  'n.mods':['The modules I have spent most of the last months on. Each one posts to the same ledger or feeds the same project, so nothing has to be typed twice.','الموديولات التي أخذت معظم وقتي في الشهور الأخيرة. كل موديول يصب في الأستاذ العام نفسه أو في المشروع نفسه، فلا يُكتب شيء مرتين.'],
+  'm1.h':['Sales and CRM','المبيعات والفرص'],
+  'm1.p':['An opportunity board from the first enquiry: follow-ups, visits, quotations built from the BOQ, attachments, and a handover that turns a won deal into a project with its collection plan.','لوحة فرص من أول استفسار: متابعات وزيارات وعروض أسعار تُبنى من المقايسة ومرفقات، ثم تسليم يحوّل الفرصة الرابحة إلى مشروع بخطة تحصيله.'],
+  'm2.h':['Real estate','العقارات'],
+  'm2.p':['Units matched to client requests, sale and lease deals, instalments and cheques, rent invoices, and property management with owner settlements.','وحدات تُطابَق مع طلبات العملاء، وصفقات بيع وإيجار، وأقساط وشيكات، وفواتير إيجار، وإدارة أملاك بتسويات الملّاك.'],
+  'm3.h':['Purchasing that follows reality','مشتريات تشبه الواقع'],
+  'm3.p':['Ask several suppliers for prices and compare their offers, split one request across several orders, receive in parts and pay in parts, with every edit to an approved order kept on record.','طلب أسعار من أكثر من مورد ومقارنة العروض، وتوزيع الطلب الواحد على أكثر من أمر شراء، واستلام وسداد على دفعات، مع سجل لكل تعديل على أمر معتمد.'],
+  'm4.h':['HR and payroll','الموارد البشرية والرواتب'],
+  'm4.p':['On-site check-in from the phone, shifts, leave and advances, clear payslips, bank files, final settlements, and a separate section for site workers and crews.','تسجيل حضور من الهاتف في موقع العمل، وورديات وإجازات وسلف، وقسيمة راتب واضحة، وملفات البنوك، ومخالصات نهاية الخدمة، وقسم مستقل للعمّال وأطقم المواقع.'],
+  'm5.h':['Project timeline','المخطط الزمني'],
+  'm5.p':['A plan you read at a glance and edit by dragging: which item is late, what it pushes back, and when the project will be delivered.','خطة تُقرأ بنظرة وتُعدَّل بالسحب: أي بند متأخر، وما الذي يؤخره معه، ومتى يُسلَّم المشروع.'],
+  'm6.h':['Inventory and equipment','المخزون والمعدات'],
+  'm6.p':['Warehouses, counts and stock vouchers, tools in employees&rsquo; custody, and owned or rented equipment whose cost lands on the project that used it.','مخازن وجرد وأذون، وعُدد في عهدة الموظفين، ومعدات مملوكة أو مؤجرة تُحمَّل تكلفتها على المشروع الذي استخدمها.'],
   'k.lead':['Building the product','بناء المنتج'],
   'h.lead':['From the first line of Loom to the Bonyan of today.','من أول سطر في Loom إلى بنيان كما هو اليوم.'],
   'l1.h':['Built the foundation from scratch','بنيت الأساس من الصفر'],
-  'l1.p':['Loom ERP &mdash; projects, BOQ items, contractors, custodies, vouchers, HR &mdash; was my build from an empty repository. Bonyan grew out of it, and I have since added the general ledger, financial statements, fixed assets, inventory, purchasing, payroll accruals, project taxes and the AI gateway.','Loom ERP &mdash; المشاريع وبنود الأعمال والمقاولون والعهد والسندات والموارد البشرية &mdash; بنيته من مستودع فارغ. بنيان خرج منه، وأضفت إليه بعد ذلك الأستاذ العام والقوائم المالية والأصول الثابتة والمخزون والمشتريات واستحقاق الرواتب وضرائب المشاريع وبوابة الذكاء الاصطناعي.'],
+  'l1.p':['Loom ERP &mdash; projects, BOQ items, contractors, custodies, vouchers, HR &mdash; started as my build from an empty repository, and Bonyan grew out of it. Since then I have designed and written most of the general ledger, financial statements, fixed assets, inventory, purchasing, payroll, project taxes and the AI gateway.','Loom ERP &mdash; المشاريع وبنود الأعمال والمقاولون والعهد والسندات والموارد البشرية &mdash; بدأته من مستودع فارغ، ومنه خرج بنيان. وبعد ذلك صمّمت وكتبت معظم الأستاذ العام والقوائم المالية والأصول الثابتة والمخزون والمشتريات والرواتب وضرائب المشاريع وبوابة الذكاء الاصطناعي.'],
   'l2.h':['Built around how customers work','مبني على طريقة عمل العملاء'],
   'l2.p':['Features start with subscribers: I talk to owners and accountants directly and turn their requests into specs. No two contracting firms work alike, so features usually ship as per-company options &mdash; cash or accrual reporting, per-project tax rules, permission profiles &mdash; not one fixed workflow. Big designs are reviewed adversarially before merge; releases ship through one ordered command: backup, tenant migrations, deploy.','تبدأ الميزات من المشتركين: أتواصل مع أصحاب الشركات والمحاسبين مباشرة وأحوّل طلباتهم إلى مواصفات. ولأن كل شركة مقاولات تعمل بطريقتها، تُنفَّذ الميزات غالباً كخيارات تُضبط لكل شركة &mdash; تقارير بالأساس النقدي أو الاستحقاق، وقواعد ضرائب لكل مشروع، وملفات صلاحيات &mdash; لا مسار عمل واحد ثابت. التصميمات الكبيرة تُراجع نقدياً قبل الدمج، والإصدارات تُنشر بأمر واحد مرتّب: نسخة احتياطية، ثم تحديث قواعد بيانات الشركات، ثم النشر.'],
   'l3.h':['Faster, without breaking a route','أسرع، دون كسر أي مسار'],
-  'l3.p':['I upgraded the frontend from Angular 8 to 21 in thirteen incremental steps, keeping every route working at each one &mdash; 231 components and 83 services carried forward onto a faster, lighter build. Speed and usability fixes since then come straight from where users get stuck.','رقّيت الواجهة من Angular 8 إلى 21 في ثلاث عشرة خطوة متدرجة، مع بقاء كل المسارات تعمل في كل خطوة &mdash; 231 مكوناً و83 خدمة انتقلت إلى بناء أسرع وأخف. وتحسينات السرعة وسهولة الاستخدام بعدها تأتي مباشرة من المواضع التي يتعثر فيها المستخدمون.'],
+  'l3.p':['I upgraded the frontend from Angular 8 to 21 in thirteen incremental steps, checking the routes at each one &mdash; 231 components and 83 services carried forward at the time. The app has since grown past 700 components on the new version, and speed and usability fixes come straight from where users get stuck.','رقّيت الواجهة من Angular 8 إلى 21 في ثلاث عشرة خطوة متدرجة، مع فحص المسارات في كل خطوة &mdash; 231 مكوناً و83 خدمة وقتها. ومنذ ذلك الحين تجاوز التطبيق 700 مكوّن على الإصدار الجديد، وتحسينات السرعة وسهولة الاستخدام تأتي مباشرة من المواضع التي يتعثر فيها المستخدمون.'],
   'l4.h':['AI agents with a seatbelt','وكلاء ذكاء اصطناعي بحزام أمان'],
-  'l4.p':['An MCP gateway lets Claude or ChatGPT work inside a company&rsquo;s workspace: OAuth 2.0 with PKCE, 24 scopes, around 68 tools &mdash; and a human approval step before anything that deletes, approves or pays.','بوابة MCP تتيح لـClaude أو ChatGPT العمل داخل مساحة الشركة: OAuth 2.0 مع PKCE، و24 نطاق صلاحية، ونحو 68 أداة &mdash; مع موافقة بشرية قبل أي حذف أو اعتماد أو دفع.'],
+  'l4.p':['I built an MCP gateway that lets ChatGPT or Claude work inside a company&rsquo;s workspace: OAuth 2.0 with PKCE, 34 permission scopes and about 155 tools, each one re-checked against the user&rsquo;s live permissions. Deleting and paying always wait for a person; a manager can allow voucher approvals automatically, up to a limit they set.','بنيت بوابة MCP تتيح لـChatGPT أو Claude العمل داخل مساحة الشركة: OAuth 2.0 مع PKCE، و34 نطاق صلاحية، ونحو 155 أداة، وكل نداء يُراجَع على صلاحيات المستخدم الحالية. الحذف والدفع ينتظران موافقة إنسان دائماً، ويستطيع المدير السماح باعتماد السندات تلقائياً حتى حد يختاره.'],
   'l5.h':['One database per company','قاعدة بيانات لكل شركة'],
-  'l5.p':['Every tenant gets its own MySQL database, resolved from its subdomain and provisioned by a queued job from a schema template plus 122 numbered migrations. A full export and restore runs through a shadow database with an atomic swap.','كل شركة لها قاعدة بيانات MySQL مستقلة، تُحدَّد من النطاق الفرعي وتُنشأ عبر مهمة في الطابور من قالب مخطط و122 ترحيلاً مرقّماً. والتصدير والاستعادة الكاملة تتم عبر قاعدة ظل مع تبديل ذرّي.'],
+  'l5.p':['Every tenant gets its own MySQL database, resolved from its subdomain and provisioned by a queued job from a schema template plus about 300 numbered migrations. A full export and restore runs through a shadow database with an atomic swap.','كل شركة لها قاعدة بيانات MySQL مستقلة، تُحدَّد من النطاق الفرعي وتُنشأ عبر مهمة في الطابور من قالب مخطط ونحو 300 تحديث مرقّم. والتصدير والاستعادة الكاملة تتم عبر قاعدة ظل مع تبديل ذرّي.'],
   'l6.h':['Tested like money depends on it','مُختبَر كأن المال يعتمد عليه'],
-  'l6.p':['Backend parity tests and report probes, PHPUnit on the SaaS layer, and 194 frontend spec files with about 1,800 test cases &mdash; most of the ledger, inventory and report tests are mine.','اختبارات تطابق وفحوص تقارير في الباك إند، وPHPUnit في طبقة الـSaaS، و194 ملف اختبار في الواجهة بنحو 1,800 حالة &mdash; ومعظم اختبارات الأستاذ العام والمخزون والتقارير كتبتها بنفسي.'],
+  'l6.p':['About 640 backend test files and 80+ report probes, plus 560 frontend spec files with nearly 6,000 test cases. I wrote most of them, including the ledger, inventory and report checks.','نحو 640 ملف اختبار وأكثر من 80 فحصاً للتقارير في الباك إند، و560 ملف اختبار في الواجهة بقرابة 6,000 حالة. كتبت معظمها بنفسي، ومنها اختبارات الأستاذ العام والمخزون والتقارير.'],
   'k.saas':['The website','الموقع'],
-  'h.saas':['bonyan-erp.com &mdash; where every customer starts.','bonyan-erp.com &mdash; من هنا يبدأ كل عميل.'],
-  'n.saas':['I also built the product&rsquo;s public website: the first thing a contracting company sees, and the page that turns a visitor into a trial.','وبنيت أيضاً الموقع التعريفي للمنتج: أول ما تراه شركة المقاولات، والصفحة التي تحوّل الزائر إلى مشترك تجريبي.'],
+  'h.saas':['bonyan-erp.com &mdash; where customers start.','bonyan-erp.com &mdash; من هنا يبدأ العملاء.'],
+  'n.saas':['The product&rsquo;s public website is team work, and I built a large part of it: the module pricing and plan builder, the screen previews, the &ldquo;What&rsquo;s new&rdquo; page and parts of the landing page.','الموقع التعريفي للمنتج عمل فريق، وبنيت جزءاً كبيراً منه: أسعار الموديولات وتكوين الباقة، ومعاينات الشاشات، وصفحة «ما الجديد»، وأجزاءً من الصفحة الرئيسية.'],
   's1.h':['Arabic and English, properly','عربي وإنجليزي كما يجب'],
   's1.p':['Next.js with next-intl and a true RTL layout, so the Arabic site is a first-class site rather than a translated one.','Next.js مع next-intl وتخطيط RTL حقيقي، فالموقع العربي موقع أصيل لا ترجمة لموقع إنجليزي.'],
   's2.h':['Shows the real product','يعرض المنتج الحقيقي'],
-  's2.p':['A narrated tour of the live system and high-resolution captures of the dashboard, treasury and financial reports &mdash; no mock-ups.','جولة مسجّلة بالصوت في النظام الحقيقي، ولقطات عالية الدقة للوحة التحكم والخزينة والتقارير المالية &mdash; بلا تصميمات وهمية.'],
+  's2.p':['Annotated previews of each module before subscribing, and high-resolution captures of the dashboard, treasury and financial reports &mdash; taken from the real system with demo data.','معاينات مشروحة لكل موديول قبل الاشتراك، ولقطات عالية الدقة للوحة التحكم والخزينة والتقارير المالية &mdash; من النظام الحقيقي ببيانات عرض.'],
   's3.h':['Pricing that answers questions','أسعار تجيب عن الأسئلة'],
-  's3.p':['Cloud or self-hosted, monthly or yearly, with the local payment options spelled out &mdash; then a 14-day free trial with no card.','سحابي أو على سيرفر العميل، شهري أو سنوي، مع وضوح وسائل الدفع المحلية &mdash; ثم تجربة مجانية 14 يوماً بلا بطاقة.'],
+  's3.p':['Customers pick the modules and levels they need, monthly or yearly, and see the total as they build it. There is a free plan to start with, and a 14-day trial of any module with no card.','يختار العميل الموديولات والمستويات التي يحتاجها، شهرياً أو سنوياً، ويرى الإجمالي وهو يكوّن باقته. مع باقة مجانية للبداية، وتجربة 14 يوماً لأي موديول بلا بطاقة.'],
   's4.h':['A public &ldquo;What&rsquo;s new&rdquo;','صفحة «ما الجديد» العامة'],
-  's4.p':['Every release is published to a changelog on the site, so subscribers see the product moving &mdash; and the requests they sent turning into features.','كل إصدار يُنشر في سجل التحديثات على الموقع، فيرى المشتركون المنتج يتطور &mdash; ويرون طلباتهم وقد صارت ميزات.'],
+  's4.p':['The releases that matter to customers are published in both languages, most with a short video from the system, so subscribers see their requests turn into features.','الإصدارات التي تهم العملاء تُنشر باللغتين، ومعظمها بفيديو قصير من النظام، فيرى المشتركون طلباتهم وقد صارت ميزات.'],
   'k.stack':['Under the hood','تحت الغطاء'],
   'h.stack':['Five repositories, one product.','خمسة مستودعات، منتج واحد.'],
   'n.stack':['An Angular ERP client, a PHP 8 API with the accounting engine, a Laravel 12 SaaS layer for subscriptions, billing and tenant provisioning, and two Next.js apps for the admin dashboard and the bilingual marketing site.','واجهة ERP بـAngular، وواجهة API بـPHP 8 تحمل المحرك المحاسبي، وطبقة SaaS بـLaravel 12 للاشتراكات والفوترة وإنشاء الشركات، وتطبيقا Next.js للوحة الإدارة والموقع التسويقي ثنائي اللغة.'],
   's.rtl':['Arabic-first RTL &middot; English','عربي أولاً RTL &middot; إنجليزي'],
-  'foot.disc':['Bonyan ERP is a commercial product of It Plus Programming Solutions. Figures on this page come from the codebase and its git history as of October 2026; the workspace count includes trial and demo companies.','بنيان ERP منتج تجاري لشركة It Plus Programming Solutions. الأرقام في هذه الصفحة من الكود وسجل git حتى أكتوبر 2026، وعدد مساحات العمل يشمل الشركات التجريبية والعروض.'],
+  'foot.disc':['Bonyan ERP is a commercial product of It Plus Programming Solutions. Figures on this page come from the codebase and its git history as of December 2026; the workspace count includes trial and demo companies.','بنيان ERP منتج تجاري لشركة It Plus Programming Solutions. الأرقام في هذه الصفحة من الكود وسجل git حتى ديسمبر 2026، وعدد مساحات العمل يشمل الشركات التجريبية والعروض.'],
   'foot.back':['&#8592; Back to the rest of the work','&#8592; رجوع لباقي الأعمال']
 };
 

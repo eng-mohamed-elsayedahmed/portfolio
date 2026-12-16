@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Three Online Stores: Rafeeq, Sumu &amp; Floréa | Mohamed Mahmoud</title>
-<meta name="description" content="Case study: three live online stores in Egypt (Rafeeq, Sumu and Floréa), designed, built and launched by Mohamed Mahmoud with Laravel and React.">
+<meta name="description" content="Three live online stores in Egypt (Rafeeq, Sumu and Floréa), designed, built and launched by Mohamed Mahmoud with Laravel and React.">
 <meta name="author" content="Mohamed Mahmoud">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://eng-mohamed-elsayedahmed.github.io/portfolio/projects/online-stores.html">
 <meta name="theme-color" content="#7A3558">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Three online stores, one developer">
-<meta property="og:description" content="Rafeeq Books, Sumu and Floréa: designed, built and launched by Mohamed Mahmoud.">
+<meta property="og:description" content="Three live online stores in Egypt (Rafeeq, Sumu and Floréa), designed, built and launched by Mohamed Mahmoud with Laravel and React.">
 <meta property="og:url" content="https://eng-mohamed-elsayedahmed.github.io/portfolio/projects/online-stores.html">
 <meta property="og:image" content="https://eng-mohamed-elsayedahmed.github.io/portfolio/assets/img/projects/rafeeq-full.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,8 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Three online stores, one developer: Rafeeq, Sumu and Floréa",
+  "headline": "Three online stores, one developer",
+  "description": "Three live online stores in Egypt (Rafeeq, Sumu and Floréa), designed, built and launched by Mohamed Mahmoud with Laravel and React.",
   "url": "https://eng-mohamed-elsayedahmed.github.io/portfolio/projects/online-stores.html",
   "image": "https://eng-mohamed-elsayedahmed.github.io/portfolio/assets/img/projects/rafeeq-full.jpg",
   "inLanguage": [
@@ -31,6 +32,7 @@
     "ar"
   ],
   "datePublished": "2026-12-15",
+  "dateModified": "2026-12-16",
   "author": {
     "@type": "Person",
     "name": "Mohamed Mahmoud",
@@ -146,6 +148,46 @@ section[id]{--ac:var(--ac-d)}
 .pts li{color:var(--ink-2);font-size:.92rem;padding-inline-start:14px;border-inline-start:2px solid var(--ac)}
 .pts b{color:var(--ink)}
 @media(max-width:860px){.store{grid-template-columns:1fr;gap:26px}.store>*{min-width:0}.alt .pics{order:0}}
+
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hgrid>*,.two>*{min-width:0}
+.hgrid h1{font-size:clamp(1.9rem,3.7vw,2.9rem)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.led{border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);overflow:hidden}
+.led h3{font-family:var(--font-display);font-size:1rem;font-weight:700;padding:15px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.led dl{padding:6px 20px 14px}
+.led dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.led dl div:last-child{border:0;font-weight:700}
+.led dt{color:var(--ink-2)}.led div:last-child>dt{color:var(--ink)}
+.led dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.led p{padding:0 20px 18px;color:var(--ink-2);font-size:.88rem}
+.cap{margin-top:14px;color:var(--ink-3);font-size:.82rem}
+.chain{list-style:none;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:12px;counter-reset:c}
+.chain li{counter-increment:c;border:1px solid var(--line);border-top:3px solid var(--blue-2);border-radius:10px;background:var(--bg-2);padding:16px 18px;font-size:.9rem;color:var(--ink-2)}
+.chain li::before{content:counter(c);display:block;font-family:var(--font-mono);font-size:.76rem;color:var(--ink-3);margin-bottom:5px}
+.chain b{display:block;color:var(--ink);font-family:var(--font-display);margin-bottom:4px}
+.chain.slim li{padding:12px 14px}.chain.slim b{margin:0;font-size:.9rem}
+.sub{font-family:var(--font-display);font-size:1.08rem;font-weight:700;margin:34px 0 14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:12px 18px;text-align:start;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;color:var(--ink-3);font-weight:600;background:var(--panel)}
+tr:last-child td{border-bottom:0}td{color:var(--ink-2)}td:first-child{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:9px;border:1px solid var(--ink-3)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gal .shot{margin:0}.gal img{width:100%;height:auto}
+.fam{display:flex;flex-wrap:wrap;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{--ac:var(--ac-d);border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:var(--r);overflow:hidden;background:var(--bg-2);display:flex;flex-direction:column}
+:root[data-theme="light"] .card{--ac:var(--ac-l)}
+.card img{width:100%;height:auto}
+.card .in{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .skicker{color:var(--ac);margin-bottom:8px}
+.card h2{font-size:1.18rem}
+.card p{margin:10px 0 18px;color:var(--ink-2);font-size:.92rem;flex:1}
+.card .cta{margin:0}
+@media(max-width:860px){.hgrid,.two,.gal,.cards,.chain{grid-template-columns:minmax(0,1fr)}.chain.slim{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){th,td{padding:10px 11px;font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -169,63 +211,24 @@ section[id]{--ac:var(--ac-d)}
     <span class="fact"><b>2,200+</b> <span data-t="f4">automated tests</span></span>
     <span class="fact"><span data-t="f5">Arabic and English</span></span>
   </div>
-  <div class="cta">
-    <a class="btn" href="#rafeeq"><span data-t="c1">Rafeeq</span></a>
-    <a class="btn" href="#sumu"><span data-t="c2">Sumu</span></a>
-    <a class="btn" href="#florea"><span data-t="c3">Flor&eacute;a</span></a>
-  </div>
 </div></header>
 
-<section id="rafeeq" style="--ac-d:#D0A24C;--ac-l:#8A6418"><div class="wrap store">
-  <div class="pics">
-    <img class="desk" src="../assets/img/projects/rafeeq-full.jpg" alt="rafeeqbooks.com home page on desktop" width="1280" height="800" loading="lazy">
-    <img class="phone" src="../assets/img/projects/rafeeq-mobile.jpg" alt="rafeeqbooks.com home page on a phone" width="390" height="800" loading="lazy">
-  </div>
-  <div>
-    <div class="skicker" data-t="rafeeq.k">Books</div>
-    <h2 data-t="rafeeq.h">Rafeeq: every price has one source.</h2>
-    <p class="role" data-t="rafeeq.r">A bookstore listing 19,000+ titles, about 950 priced to order now and the rest on request. The hard part is the money, so I treated pricing the way an accountant would: one place, tested, and every figure explainable.</p>
-    <ul class="pts">
-      <li data-t="rafeeq.p1"><b>Pricing:</b> quantity tiers, coupons, loyalty points, gift wrapping, shipping zones and free-shipping rules are worked out in one calculator, with a full breakdown behind each total.</li>
-      <li data-t="rafeeq.p2"><b>Returns and supplier cost:</b> a second calculator prices returns from a snapshot of the original order, and supplier terms feed the margin on each book.</li>
-      <li data-t="rafeeq.p3"><b>Finding a book:</b> a bookcase to browse by shelf, author pages, reading guides, light and dark themes and a choice of storefront designs.</li>
-    </ul>
-    <a class="btn" href="https://rafeeqbooks.com/" target="_blank" rel="noopener"><span dir="ltr">rafeeqbooks.com &#8599;</span></a>
-  </div>
-</div></section>
-<section id="sumu" style="--ac-d:#D9A3BD;--ac-l:#7A3558"><div class="wrap store alt">
-  <div class="pics">
-    <img class="desk" src="../assets/img/projects/sumu-full.jpg" alt="sumuhijab.com home page on desktop" width="1280" height="800" loading="lazy">
-    <img class="phone" src="../assets/img/projects/sumu-mobile.jpg" alt="sumuhijab.com home page on a phone" width="390" height="800" loading="lazy">
-  </div>
-  <div>
-    <div class="skicker" data-t="sumu.k">Modest wear</div>
-    <h2 data-t="sumu.h">Sumu: the colour is the product.</h2>
-    <p class="role" data-t="sumu.r">Customers arrive from social media on a phone and choose by colour first. The store and its dashboard are both built around that.</p>
-    <ul class="pts">
-      <li data-t="sumu.p1"><b>Colour-first catalogue:</b> each colour carries its own photos, stock, code and price, and the same SKU reaches the Google and Meta product feed.</li>
-      <li data-t="sumu.p2"><b>Size calculator:</b> height and weight in, recommended size out, on products that have a size chart.</li>
-      <li data-t="sumu.p3"><b>Faster first view:</b> in a local throttled mobile test, the home page&rsquo;s main image went from 4.3 to 1.9 seconds after I split the styles per design and sent the first view from the server.</li>
-    </ul>
-    <a class="btn" href="https://sumuhijab.com/" target="_blank" rel="noopener"><span dir="ltr">sumuhijab.com &#8599;</span></a>
-  </div>
-</div></section>
-<section id="florea" style="--ac-d:#F09CB5;--ac-l:#A63A5E"><div class="wrap store">
-  <div class="pics">
-    <img class="desk" src="../assets/img/projects/florea-full.jpg" alt="floreahandmade.com home page on desktop" width="1280" height="800" loading="lazy">
-    <img class="phone" src="../assets/img/projects/florea-mobile.jpg" alt="floreahandmade.com home page on a phone" width="390" height="800" loading="lazy">
-  </div>
-  <div>
-    <div class="skicker" data-t="florea.k">Handmade gifts</div>
-    <h2 data-t="florea.h">Flor&eacute;a: orders still get through when the API is down.</h2>
-    <p class="role" data-t="florea.r">170+ made-to-order products in 15 collections and 10 occasions. Every piece is made after it is ordered, so the order flow is built around choices and a deposit.</p>
-    <ul class="pts">
-      <li data-t="florea.p1"><b>Built to degrade:</b> a static storefront reads the live catalogue from a Laravel API. If the API fails, it falls back to a bundled catalogue, and the order still goes out on WhatsApp, marked as unregistered.</li>
-      <li data-t="florea.p2"><b>Design your gift:</b> customers pick colours and card text, then track the order by code and mobile number.</li>
-      <li data-t="florea.p3"><b>Pages for search:</b> collections, occasions, products and gift guides each have their own page, in real HTML.</li>
-    </ul>
-    <a class="btn" href="https://floreahandmade.com/" target="_blank" rel="noopener"><span dir="ltr">floreahandmade.com &#8599;</span></a>
-  </div>
+<section><div class="wrap cards">
+  <article class="card" id="rafeeq" style="--ac-d:#D0A24C;--ac-l:#8A6418">
+    <a href="rafeeq.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/projects/rafeeq-full.jpg" alt="" width="1280" height="800"></a>
+    <div class="in"><div class="skicker" data-t="rafeeq.k">Books</div><h2 data-t="rafeeq.h">Rafeeq: every price has one source.</h2><p data-t="rafeeq.c">19,000+ titles, and one tested calculator behind every total and every return.</p>
+    <div class="cta"><a class="btn primary" href="rafeeq.html"><span data-t="read">Read the case study</span></a><a class="btn" href="https://rafeeqbooks.com/" target="_blank" rel="noopener"><span dir="ltr">rafeeqbooks.com &#8599;</span></a></div></div>
+  </article>
+  <article class="card" id="sumu" style="--ac-d:#D9A3BD;--ac-l:#7A3558">
+    <a href="sumu.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/projects/sumu-full.jpg" alt="" width="1280" height="800"></a>
+    <div class="in"><div class="skicker" data-t="sumu.k">Modest wear</div><h2 data-t="sumu.h">Sumu: the colour is the product.</h2><p data-t="sumu.c">A mobile-first store where each colour has its own photos, stock and price.</p>
+    <div class="cta"><a class="btn primary" href="sumu.html"><span data-t="read">Read the case study</span></a><a class="btn" href="https://sumuhijab.com/" target="_blank" rel="noopener"><span dir="ltr">sumuhijab.com &#8599;</span></a></div></div>
+  </article>
+  <article class="card" id="florea" style="--ac-d:#F09CB5;--ac-l:#A63A5E">
+    <a href="florea.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/projects/florea-full.jpg" alt="" width="1280" height="800"></a>
+    <div class="in"><div class="skicker" data-t="florea.k">Handmade gifts</div><h2 data-t="florea.h">Flor&eacute;a: orders still get through when the API is down.</h2><p data-t="florea.c">Made-to-order gifts with a gift builder, deposits and a storefront that survives downtime.</p>
+    <div class="cta"><a class="btn primary" href="florea.html"><span data-t="read">Read the case study</span></a><a class="btn" href="https://floreahandmade.com/" target="_blank" rel="noopener"><span dir="ltr">floreahandmade.com &#8599;</span></a></div></div>
+  </article>
 </div></section>
 
 <section><div class="wrap">
@@ -262,24 +265,12 @@ section[id]{--ac:var(--ac-d)}
 <script>
 const T = {
  "en": {
-  "rafeeq.p1": "<b>Pricing:</b> quantity tiers, coupons, loyalty points, gift wrapping, shipping zones and free-shipping rules are worked out in one calculator, with a full breakdown behind each total.",
-  "rafeeq.p2": "<b>Returns and supplier cost:</b> a second calculator prices returns from a snapshot of the original order, and supplier terms feed the margin on each book.",
-  "rafeeq.p3": "<b>Finding a book:</b> a bookcase to browse by shelf, author pages, reading guides, light and dark themes and a choice of storefront designs.",
   "rafeeq.k": "Books",
   "rafeeq.h": "Rafeeq: every price has one source.",
-  "rafeeq.r": "A bookstore listing 19,000+ titles, about 950 priced to order now and the rest on request. The hard part is the money, so I treated pricing the way an accountant would: one place, tested, and every figure explainable.",
-  "sumu.p1": "<b>Colour-first catalogue:</b> each colour carries its own photos, stock, code and price, and the same SKU reaches the Google and Meta product feed.",
-  "sumu.p2": "<b>Size calculator:</b> height and weight in, recommended size out, on products that have a size chart.",
-  "sumu.p3": "<b>Faster first view:</b> in a local throttled mobile test, the home page&rsquo;s main image went from 4.3 to 1.9 seconds after I split the styles per design and sent the first view from the server.",
   "sumu.k": "Modest wear",
   "sumu.h": "Sumu: the colour is the product.",
-  "sumu.r": "Customers arrive from social media on a phone and choose by colour first. The store and its dashboard are both built around that.",
-  "florea.p1": "<b>Built to degrade:</b> a static storefront reads the live catalogue from a Laravel API. If the API fails, it falls back to a bundled catalogue, and the order still goes out on WhatsApp, marked as unregistered.",
-  "florea.p2": "<b>Design your gift:</b> customers pick colours and card text, then track the order by code and mobile number.",
-  "florea.p3": "<b>Pages for search:</b> collections, occasions, products and gift guides each have their own page, in real HTML.",
   "florea.k": "Handmade gifts",
   "florea.h": "Flor&eacute;a: orders still get through when the API is down.",
-  "florea.r": "170+ made-to-order products in 15 collections and 10 occasions. Every piece is made after it is ordered, so the order flow is built around choices and a deposit.",
   "n1.h": "Dashboards people can run",
   "n1.p": "Orders, offers, popups, customers, costs and profit, with PDF and Excel reports, plus stock in Rafeeq and Sumu. All three follow the same working patterns.",
   "n2.h": "SEO without a Node server",
@@ -297,36 +288,25 @@ const T = {
   "f3": "handmade products",
   "f4": "automated tests",
   "f5": "Arabic and English",
-  "c1": "Rafeeq",
-  "c2": "Sumu",
-  "c3": "Flor&eacute;a",
   "k.s": "Shared ground",
   "h.s": "Different on the outside, one way of working inside.",
   "k.t": "Under the hood",
   "h.t": "The stack",
   "n.t": "I worked AI-augmented, with Claude Code and Codex. The requirements, design decisions, review and releases are mine.",
   "ft": "Figures come from the live sites and the codebases as of December 2026.",
-  "fb": "Back to the rest of the work"
+  "fb": "Back to the rest of the work",
+  "read": "Read the case study",
+  "rafeeq.c": "19,000+ titles, and one tested calculator behind every total and every return.",
+  "sumu.c": "A mobile-first store where each colour has its own photos, stock and price.",
+  "florea.c": "Made-to-order gifts with a gift builder, deposits and a storefront that survives downtime."
  },
  "ar": {
-  "rafeeq.p1": "<b>التسعير:</b> خصم الكمية والكوبونات ونقاط الولاء والتغليف ومناطق الشحن وقواعد الشحن المجاني تُحسب في مكان واحد، وخلف كل إجمالي تفصيله الكامل.",
-  "rafeeq.p2": "<b>المرتجعات وتكلفة المورد:</b> حاسبة ثانية تحسب المرتجع من نسخة محفوظة من الطلب الأصلي، وشروط الموردين تدخل في هامش كل كتاب.",
-  "rafeeq.p3": "<b>الوصول إلى الكتاب:</b> مكتبة تُتصفَّح بالرفوف، وصفحات للمؤلفين، وأدلة قراءة، ووضع فاتح وداكن، وأكثر من تصميم للمتجر.",
   "rafeeq.k": "كتب",
   "rafeeq.h": "رفيق: لكل سعر مصدر واحد.",
-  "rafeeq.r": "متجر كتب يعرض أكثر من 19,000 عنوان، نحو 950 منها بسعر للطلب المباشر والباقي متاح بالطلب. الجزء الصعب فيه هو المال، فتعاملت مع التسعير كما يتعامل معه المحاسب: مكان واحد، مختبَر، وكل رقم له تفسير.",
-  "sumu.p1": "<b>كتالوج يبدأ باللون:</b> لكل لون صوره ومخزونه وكوده وسعره، والكود نفسه يصل إلى ملف منتجات جوجل وميتا.",
-  "sumu.p2": "<b>حاسبة المقاس:</b> تكتب العميلة طولها ووزنها فيظهر المقاس المرشّح، في المنتجات التي لها جدول مقاسات.",
-  "sumu.p3": "<b>ظهور أسرع:</b> في اختبار محلي يحاكي موبايل بشبكة بطيئة، نزل ظهور الصورة الرئيسية من 4.3 إلى 1.9 ثانية بعد فصل التنسيقات لكل تصميم وإرسال أول مشهد من الخادم.",
   "sumu.k": "زي شرعي",
   "sumu.h": "سُمو: اللون هو المنتج.",
-  "sumu.r": "تصل العميلة من وسائل التواصل على الموبايل وتختار باللون أولاً، فبُني المتجر ولوحة تحكمه على هذا الأساس.",
-  "florea.p1": "<b>يعمل حتى عند العطل:</b> واجهة ثابتة تقرأ الكتالوج من API بـLaravel، وإذا تعطّل تعود إلى كتالوج مرفق، ويصل الطلب عبر واتساب مع تنبيه بأنه غير مسجّل.",
-  "florea.p2": "<b>صمّم هديتك:</b> يختار العميل الألوان ونص الكارت، ثم يتتبّع طلبه بالكود ورقم الموبايل.",
-  "florea.p3": "<b>صفحات للبحث:</b> لكل قسم ومناسبة ومنتج ودليل هدايا صفحته الخاصة، بمحتوى HTML جاهز يقرؤه محرك البحث.",
   "florea.k": "هدايا يدوية",
   "florea.h": "فلوريا: الطلب يصل حتى لو توقف الـAPI.",
-  "florea.r": "أكثر من 170 منتجاً في 15 قسماً و10 مناسبات. كل قطعة تُصنع بعد طلبها، فبُنيت رحلة الطلب على الاختيارات والعربون.",
   "n1.h": "لوحات سهلة الإدارة",
   "n1.p": "الطلبات والعروض والنوافذ المنبثقة والعملاء والتكاليف والأرباح، مع تقارير PDF وExcel، والمخزون في رفيق وسُمو. اللوحات الثلاث بأسلوب عمل متقارب.",
   "n2.h": "SEO دون خادم Node",
@@ -344,16 +324,17 @@ const T = {
   "f3": "منتج يدوي",
   "f4": "اختبار آلي",
   "f5": "عربي وإنجليزي",
-  "c1": "رفيق",
-  "c2": "سُمو",
-  "c3": "فلوريا",
   "k.s": "الأساس المشترك",
   "h.s": "مختلفة من الخارج، وطريقة عمل واحدة من الداخل.",
   "k.t": "التقنيات",
   "h.t": "الأدوات المستخدمة",
   "n.t": "عملت بأسلوب مدعوم بالذكاء الاصطناعي عبر Claude Code وCodex، وتولّيت المتطلبات وقرارات التصميم والمراجعة والنشر.",
   "ft": "الأرقام من المواقع المباشرة والكود كما في ديسمبر 2026.",
-  "fb": "العودة إلى بقية الأعمال"
+  "fb": "العودة إلى بقية الأعمال",
+  "read": "اقرأ دراسة الحالة",
+  "rafeeq.c": "أكثر من 19,000 عنوان، مع حسابات مختبَرة خلف كل إجمالي وكل مرتجع.",
+  "sumu.c": "متجر للموبايل أولاً، لكل لون فيه صوره ومخزونه وسعره.",
+  "florea.c": "هدايا تُصنع بالطلب، مع أداة لتصميم الهدية وعربون وواجهة تعمل حتى عند العطل."
  }
 };
 let lang = 'en';
