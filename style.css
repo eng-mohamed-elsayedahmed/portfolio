@@ -349,10 +349,10 @@ ul { list-style: none; }
     background: var(--accent-glow);
 }
 
-.theme-toggle .fa-sun { display: none; }
-.theme-toggle .fa-moon { display: block; }
-[data-theme="light"] .theme-toggle .fa-sun { display: block; }
-[data-theme="light"] .theme-toggle .fa-moon { display: none; }
+.theme-toggle .ico-sun { display: none; }
+.theme-toggle .ico-moon { display: block; }
+[data-theme="light"] .theme-toggle .ico-sun { display: block; }
+[data-theme="light"] .theme-toggle .ico-moon { display: none; }
 
 /* Mobile Nav Toggle */
 .nav-toggle {
@@ -419,12 +419,17 @@ ul { list-style: none; }
     background-clip: text;
 }
 
+.hero-name { white-space: nowrap; }
+
 .hero-wave {
     display: inline-block;
+    width: .6em;
+    height: .6em;
+    margin-inline-start: .12em;
+    vertical-align: -.02em;
+    color: var(--accent-primary);
     animation: wave 2.5s infinite;
     transform-origin: 70% 70%;
-    opacity: 0.55;
-    filter: grayscale(30%);
 }
 
 @keyframes wave {
@@ -528,6 +533,10 @@ ul { list-style: none; }
     display: flex;
     flex-wrap: wrap;
     gap: 18px 26px;
+}
+
+@media (min-width: 1025px) {
+    .hero-stats { flex-wrap: nowrap; gap: 18px; }
 }
 
 .stat {
@@ -2096,3 +2105,8 @@ a.project-link-tag i {
 .footer-lab a:hover { color: var(--accent-primary, #6366f1); gap: 0.7rem; }
 .footer-lab i { font-size: 0.75rem; }
 [dir="rtl"] .footer-lab i { transform: rotate(180deg); }
+
+/* The scroll hint sits over the hero stats on short screens */
+@media (max-height: 860px) {
+    .scroll-indicator { display: none; }
+}

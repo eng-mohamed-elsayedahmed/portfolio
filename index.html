@@ -135,7 +135,7 @@
     .nav-link{padding:8px 16px;border-radius:var(--radius-full);font-size:0.9rem;font-weight:500;color:var(--text-secondary)}
     .nav-actions{display:flex;align-items:center;gap:8px}
     .lang-toggle,.theme-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--border-color);border-radius:var(--radius-sm);background:transparent;cursor:pointer;color:var(--text-secondary)}
-    .theme-toggle .fa-sun{display:none}.theme-toggle .fa-moon{display:block}[data-theme="light"] .theme-toggle .fa-sun{display:block}[data-theme="light"] .theme-toggle .fa-moon{display:none}
+    .theme-toggle .ico-sun{display:none}.theme-toggle .ico-moon{display:block}[data-theme="light"] .theme-toggle .ico-sun{display:block}[data-theme="light"] .theme-toggle .ico-moon{display:none}
     .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
     .nav-toggle span{width:24px;height:2px;background:var(--text-primary);border-radius:2px}
     .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 60px;background:var(--gradient-hero)}
@@ -143,7 +143,7 @@
     .hero-title{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;line-height:1.1;margin-bottom:16px;letter-spacing:-1.5px}
     [dir="rtl"] .hero-title{letter-spacing:0}
     .gradient-text{background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .hero-wave{display:inline-block;animation:wave 2.5s infinite;transform-origin:70% 70%;opacity:0.55;filter:grayscale(30%)}
+    .hero-name{white-space:nowrap}.hero-wave{display:inline-block;width:.6em;height:.6em;margin-inline-start:.12em;vertical-align:-.02em;color:var(--accent-primary);animation:wave 2.5s infinite;transform-origin:70% 70%}@media(min-width:1025px){.hero-stats{flex-wrap:nowrap;gap:18px}}@media(max-height:860px){.scroll-indicator{display:none}}
     @keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%{transform:rotate(-8deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(10deg)}}
     .hero-subtitle{font-size:clamp(1.2rem,2.5vw,1.6rem);font-weight:500;color:var(--text-secondary);margin-bottom:20px;min-height:2em}
     .typewriter-cursor{color:var(--accent-primary);animation:blink 1s infinite;font-weight:300}
@@ -219,8 +219,8 @@
                     <span class="lang-text">AR</span>
                 </button>
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                    <i class="fas fa-sun"></i>
+                    <svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                 </button>
                 <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
                     <span></span>
@@ -236,8 +236,7 @@
         <div class="hero-container">
             <div class="hero-content">
                 <h1 class="hero-title animate-fade-up" style="--delay: 0.1s">
-                    <span data-i18n="hero.greeting">Hi, I'm</span> <span class="gradient-text" data-i18n="hero.name">Mohamed</span>
-                    <span class="hero-wave" aria-hidden="true">&#128075;</span>
+                    <span data-i18n="hero.greeting">Hi, I'm</span> <span class="hero-name"><span class="gradient-text" data-i18n="hero.name">Mohamed</span><svg class="hero-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></span>
                 </h1>
                 <h2 class="hero-subtitle animate-fade-up" style="--delay: 0.2s">
                     <span class="typewriter" id="typewriter"></span>
