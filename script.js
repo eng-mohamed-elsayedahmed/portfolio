@@ -34,7 +34,7 @@ const translations = {
     "about.titleEnd": "Me",
     "about.p1": "I'm a <strong>Software Engineer</strong> based in <strong>Cairo, Egypt</strong>. At <strong>It Plus Programming Solutions</strong> I build <strong>Bonyan ERP</strong>: I talk to subscribers, turn what they need into specs, and deliver it &mdash; my core is Angular and TypeScript, and I also deliver the PHP/Laravel backend and Flutter mobile parts of the product.",
     "about.p2": "I came to code from <strong>accounting</strong> &mdash; a Bachelor of Commerce in Accounting from Helwan University, then two years of audit, tax and e-invoicing work. That is why Bonyan's chart of accounts, general ledger, period closing and financial statements read the way an auditor expects.",
-    "about.p3": "In 3+ years I've delivered <strong>18+</strong> ERP, education and e-commerce systems in <strong>Egypt and Saudi Arabia</strong>, including two production Flutter apps for a Saudi education authority and three online stores I built on my own with Laravel and React, from the first screen to the server. I'm at my best where business rules are dense: money that must reconcile, permission matrices, and <strong>Arabic-first RTL</strong> interfaces.",
+    "about.p3": "In 3+ years I've delivered <strong>18+</strong> ERP, education and e-commerce systems in <strong>Egypt and Saudi Arabia</strong>, including two production Flutter apps for a Saudi education authority and three online stores I built on my own with Laravel (and React on two of them), from the first screen to the server. I'm at my best where business rules are dense: money that must reconcile, permission matrices, and <strong>Arabic-first RTL</strong> interfaces.",
     "about.location": "Location",
     "about.locationVal": "Cairo, Egypt",
     "about.company": "Company",
@@ -275,7 +275,7 @@ const translations = {
     "about.titleEnd": "عني",
     "about.p1": "أنا <strong>مهندس برمجيات</strong> مقيم في <strong>القاهرة، مصر</strong>. في <strong>It Plus Programming Solutions</strong> أطوّر <strong>بنيان ERP</strong>: أتواصل مع المشتركين، وأحوّل احتياجاتهم إلى مواصفات، وأسلّمها &mdash; تخصصي الأساسي Angular وTypeScript، وأسلّم أيضاً أجزاء الباك إند بـPHP/Laravel والموبايل بـFlutter.",
     "about.p2": "جئت إلى البرمجة من <strong>المحاسبة</strong> &mdash; بكالوريوس تجارة شعبة محاسبة من جامعة حلوان، ثم عامان في المراجعة والضرائب والفاتورة الإلكترونية. لهذا تُقرأ شجرة حسابات بنيان وأستاذه العام وإقفال فتراته وقوائمه المالية بالطريقة التي يتوقعها المراجع.",
-    "about.p3": "خلال أكثر من 3 سنوات سلّمت <strong>أكثر من 18</strong> نظاماً في ERP والتعليم والتجارة الإلكترونية في <strong>مصر والسعودية</strong>، من بينها تطبيقا Flutter في الإنتاج لجهة تعليمية سعودية، وثلاثة متاجر إلكترونية نفّذتها بمفردي بـLaravel وReact من الواجهة إلى الخادم. أكون في أفضل حالاتي حيث تتشابك قواعد العمل: أموال يجب أن تتطابق، ومصفوفات صلاحيات، وواجهات <strong>عربية أولاً بدعم RTL</strong>.",
+    "about.p3": "خلال أكثر من 3 سنوات سلّمت <strong>أكثر من 18</strong> نظاماً في ERP والتعليم والتجارة الإلكترونية في <strong>مصر والسعودية</strong>، من بينها تطبيقا Flutter في الإنتاج لجهة تعليمية سعودية، وثلاثة متاجر إلكترونية نفّذتها بمفردي بـLaravel (وReact في اثنين منها) من الواجهة إلى الخادم. أكون في أفضل حالاتي حيث تتشابك قواعد العمل: أموال يجب أن تتطابق، ومصفوفات صلاحيات، وواجهات <strong>عربية أولاً بدعم RTL</strong>.",
     "about.location": "الموقع",
     "about.locationVal": "القاهرة، مصر",
     "about.company": "الشركة",
@@ -855,7 +855,7 @@ function initProjectModal() {
       };
     } else {
       // No image (placeholder card)
-      modalImage.src = '';
+      modalImage.removeAttribute('src');
       modalImage.classList.add('error');
       imageLoader.classList.add('hidden');
       imageFallback.classList.add('visible');
