@@ -17,6 +17,7 @@ const translations = {
 
     // Hero
     "hero.greeting": "Hi, I'm",
+    "hero.subtitle": "Software Engineer · ERP &amp; Accounting Systems",
     "hero.name": "Mohamed",
     "hero.description": "<strong>Software Engineer</strong> who started as an <strong>accountant</strong>. I worked in audit and tax from 2021, and I have been shipping production software <strong>since 2023</strong>. Today I build <strong>Bonyan ERP</strong> &mdash; a multi-tenant SaaS with 160+ company workspaces &mdash; and designed its double-entry accounting core. Independently, I designed, built and launched <strong>three online stores</strong> with Laravel and <strong>React</strong>.",
     "hero.viewWork": "View My Work",
@@ -258,6 +259,7 @@ const translations = {
 
     // Hero
     "hero.greeting": "مرحباً، أنا",
+    "hero.subtitle": "مهندس برمجيات · أنظمة ERP والمحاسبة",
     "hero.name": "محمد",
     "hero.description": "<strong>مهندس برمجيات</strong> بدأ مسيرته <strong>محاسباً</strong>. عملت في المراجعة والضرائب منذ 2021، وأبني برمجيات تعمل في الإنتاج <strong>منذ 2023</strong>. أطوّر اليوم <strong>بنيان ERP</strong> &mdash; نظام SaaS متعدد الشركات بأكثر من 160 مساحة عمل &mdash; وصمّمت قلبه المحاسبي القائم على القيد المزدوج. وبشكل مستقل صمّمت <strong>ثلاثة متاجر إلكترونية</strong> ونفّذتها وأطلقتها بـLaravel و<strong>React</strong>.",
     "hero.viewWork": "شاهد أعمالي",
@@ -516,7 +518,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initScrollAnimations();
   initSkillBars();
-  initCountUp();
   initProjectFilters();
   initProjectModal();
   initImageFallbacks();
@@ -576,6 +577,7 @@ function initTypewriter() {
   if (typewriterInterval) clearInterval(typewriterInterval);
 
   const el = document.getElementById('typewriter');
+  if (!el) return;
   const phrases = typewriterPhrases[currentLang];
   let phraseIndex = 0;
   let charIndex = 0;
@@ -1012,6 +1014,7 @@ function initBackToTop() {
 let _particleResizeHandler = null;
 function initParticles() {
   const canvas = document.getElementById('particles');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
   canvas.width = window.innerWidth;

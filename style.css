@@ -2106,7 +2106,11 @@ a.project-link-tag i {
 .footer-lab i { font-size: 0.75rem; }
 [dir="rtl"] .footer-lab i { transform: rotate(180deg); }
 
-/* The scroll hint sits over the hero stats on short screens */
-@media (max-height: 860px) {
-    .scroll-indicator { display: none; }
-}
+/* Calmer hero: solid accent instead of gradients, stats in the text colour */
+.btn-primary{background:var(--accent-primary);box-shadow:none}
+.btn-primary:hover{box-shadow:none;filter:brightness(1.08)}
+.hero-title .gradient-text{background:none;-webkit-text-fill-color:currentColor;color:#818cf8}
+[data-theme="light"] .hero-title .gradient-text{color:#4f46e5}
+.stat-number,.stat-plus{background:none;-webkit-text-fill-color:currentColor;color:var(--text-primary)}
+.stat-plus{color:var(--accent-primary)}
+@media(max-width:480px){.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}}
