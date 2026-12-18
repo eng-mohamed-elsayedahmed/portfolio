@@ -195,7 +195,7 @@ footer a{color:var(--blue-2)}
   <div class="shead">
     <div class="skicker" data-t="k.ledger">The signature feature</div>
     <h2 data-t="h.ledger">Pick a business event. Watch the ledger post it.</h2>
-    <p class="snote" data-t="n.ledger">Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry through more than fifty accounting roles mapped to the chart. The source document stays the single source of truth and the ledger is built from it, so there is no second set of numbers to keep in step.</p>
+    <p class="snote" data-t="n.ledger">Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry through more than fifty posting rules mapped to the chart. The source document stays the single source of truth and the ledger is built from it, so there is no second set of numbers to keep in step.</p>
   </div>
   <div class="events" id="evBtns" role="group" aria-label="Business events"></div>
   <div class="lx">
@@ -395,7 +395,7 @@ const T = {
   'hero.lede':['Bonyan is a multi-tenant SaaS ERP for project-based companies &mdash; contracting, finishing, fit-out and real-estate firms that need to know which project makes money. It is the largest system I have worked on. I built its foundation, <b>Loom ERP</b>, from scratch, and today I <b>keep building it with a small team, from the interface to the database</b>. I designed its accounting core with the eye of the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.','بنيان نظام ERP سحابي متعدد الشركات للشركات القائمة على المشاريع &mdash; شركات المقاولات والتشطيبات والعقارات التي تحتاج أن تعرف أي مشروع يربح. وهو أكبر نظام عملت عليه. بنيت أساسه، <b>Loom ERP</b>، من الصفر، واليوم <b>أواصل تطويره ضمن فريق صغير، من الواجهة إلى قاعدة البيانات</b>. وصمّمت قلبه المحاسبي بعين المحاسب الذي كنته: <b>بكالوريوس تجارة شعبة محاسبة</b> وعامان في المراجعة والضرائب قبل أن أكتب كوداً في الإنتاج.'],
   'f.tenants':['company workspaces','مساحة عمل لشركات'],
   'f.accounts':['accounts in the starting chart','حساباً في الشجرة الأساسية'],
-  'f.rules':['accounts wired to automatic posting','دور محاسبي مربوط بالترحيل التلقائي'],
+  'f.rules':['accounts wired to automatic posting','حساباً مربوطاً بالترحيل التلقائي'],
   'f.perms':['permission flags','صلاحية تفصيلية'],
   'f.reports':['printable reports &amp; documents','تقرير ومستند للطباعة'],
   'f.ng':['Angular upgrade','ترقية Angular'],
@@ -404,7 +404,7 @@ const T = {
   'cap.dash':['The owner dashboard: treasury, collections, billed-but-uncollected, actual vs. expected profit and a 12-week cash flow &mdash; all read from the same ledger.','لوحة المالك: الخزينة والتحصيلات والمفوتر غير المحصّل والربح الفعلي مقابل المتوقع وتدفق نقدي لاثني عشر أسبوعاً &mdash; كلها من نفس الأستاذ العام.'],
   'k.ledger':['The signature feature','الميزة الأبرز'],
   'h.ledger':['Pick a business event. Watch the ledger post it.','اختر عملية، وشاهد الأستاذ العام يرحّلها.'],
-  'n.ledger':['Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry through more than fifty accounting roles mapped to the chart. The source document stays the single source of truth and the ledger is built from it, so there is no second set of numbers to keep in step.','المستخدم لا يكتب قيوداً في عمله اليومي. يسجّل ما حدث &mdash; مستخلص أو فاتورة مقاول أو إذن استلام &mdash; وبنيان يشتق القيد المزدوج من أكثر من خمسين دوراً محاسبياً مربوطاً بالشجرة. المستند الأصلي يظل مصدر الحقيقة الوحيد، والأستاذ العام يُبنى منه، فلا توجد مجموعة أرقام ثانية تحتاج إلى مطابقة يدوية.'],
+  'n.ledger':['Users never write journal entries for daily work. They record what happened &mdash; a progress bill, a contractor statement, a goods receipt &mdash; and Bonyan derives the double entry through more than fifty posting rules mapped to the chart. The source document stays the single source of truth and the ledger is built from it, so there is no second set of numbers to keep in step.','المستخدم لا يكتب قيوداً في عمله اليومي. يسجّل ما حدث &mdash; مستخلص أو فاتورة مقاول أو إذن استلام &mdash; وبنيان يشتق القيد المزدوج من أكثر من خمسين قاعدة ترحيل مربوطة بالشجرة. المستند الأصلي يظل مصدر الحقيقة الوحيد، والأستاذ العام يُبنى منه، فلا توجد مجموعة أرقام ثانية تحتاج إلى مطابقة يدوية.'],
   't.entry':['Journal entry','قيد اليومية'],
   't.code':['Code','الكود'],
   't.acct':['Account','الحساب'],

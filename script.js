@@ -42,6 +42,10 @@ const translations = {
     "about.backgroundVal": "Finance → Tech",
     "about.specialty": "Specialty",
     "about.specialtyVal": "ERP &amp; Accounting Systems",
+    "about.languages": "Languages",
+    "about.languagesVal": "Arabic (native) &middot; English (intermediate)",
+    "about.open": "Open to",
+    "about.openVal": "Hybrid or remote roles in Egypt",
 
     // Skills
     "skills.tag": "What I work with",
@@ -96,7 +100,7 @@ const translations = {
     "exp.b1": "Build <strong>Bonyan ERP</strong>, a multi-tenant SaaS (one database per company) with <strong>160+ company workspaces</strong>, across frontend, backend and database &mdash; from technical specs to code review and releases",
     "exp.b6": "Built a large part of <strong>bonyan-erp.com</strong>, the product's bilingual <strong>Next.js</strong> website: module pricing and the plan builder, screen previews and the public &ldquo;What's new&rdquo; page",
     "exp.b2": "Work directly with subscribers to collect feedback and feature requests, shipping them as per-company options so one product fits different activities and company structures",
-    "exp.b3": "Designed and delivered Bonyan's accounting core: a <strong>5-level chart of accounts</strong>, a double-entry general ledger fed by 50+ automatic posting roles, and full financial statements &mdash; balance sheet, income statement, cash flow, equity changes and trial balance",
+    "exp.b3": "Designed and delivered Bonyan's accounting core: a <strong>5-level chart of accounts</strong>, a double-entry general ledger fed by 50+ automatic posting rules, and full financial statements &mdash; balance sheet, income statement, cash flow, equity changes and trial balance",
     "exp.b4": "Added period locking and atomic year-end close, IAS 16/36 fixed assets, IAS 2 weighted-average inventory, and procure-to-pay with three-way matching",
     "exp.b5": "Upgraded the frontend from <strong>Angular 8 to 21</strong> in 13 incremental steps with no broken routes, and built an MCP gateway that lets AI assistants work inside a company's data under OAuth 2.0 + PKCE and human approval",
     "exp.d2": "Shipped <strong>two production Flutter apps</strong> for a Saudi education authority using BLoC, clean architecture and Firebase push notifications",
@@ -279,6 +283,10 @@ const translations = {
     "about.backgroundVal": "مالية ← تقنية",
     "about.specialty": "التخصص",
     "about.specialtyVal": "أنظمة ERP والمحاسبة",
+    "about.languages": "اللغات",
+    "about.languagesVal": "العربية (اللغة الأم) &middot; الإنجليزية (متوسط)",
+    "about.open": "متاح لـ",
+    "about.openVal": "عمل هجين أو عن بُعد داخل مصر",
 
     // Skills
     "skills.tag": "ما أعمل به",
@@ -333,7 +341,7 @@ const translations = {
     "exp.b1": "أطوّر <strong>بنيان ERP</strong>، نظام SaaS متعدد الشركات (قاعدة بيانات لكل شركة) بأكثر من <strong>160 مساحة عمل</strong>، في الواجهة والباك إند وقاعدة البيانات &mdash; من المواصفات التقنية إلى مراجعة الكود والإصدارات",
     "exp.b6": "بنيت جزءاً كبيراً من <strong>bonyan-erp.com</strong>، الموقع التعريفي للمنتج بـ<strong>Next.js</strong> باللغتين: أسعار الموديولات وتكوين الباقة، ومعاينات الشاشات، وصفحة «ما الجديد» العامة",
     "exp.b2": "أتواصل مباشرة مع المشتركين لجمع ملاحظاتهم وطلباتهم، وأنفّذها كخيارات قابلة للتخصيص لكل شركة ليناسب منتج واحد اختلاف الأنشطة وهياكل الشركات",
-    "exp.b3": "صمّمت وسلّمت القلب المحاسبي لبنيان: <strong>شجرة حسابات من 5 مستويات</strong>، وأستاذ عام بالقيد المزدوج يغذّيه أكثر من 50 دور ترحيل تلقائي، وقوائم مالية كاملة &mdash; الميزانية وقائمة الدخل والتدفقات النقدية والتغير في حقوق الملكية وميزان المراجعة",
+    "exp.b3": "صمّمت وسلّمت القلب المحاسبي لبنيان: <strong>شجرة حسابات من 5 مستويات</strong>، وأستاذ عام بالقيد المزدوج تغذّيه أكثر من 50 قاعدة ترحيل تلقائي، وقوائم مالية كاملة &mdash; الميزانية وقائمة الدخل والتدفقات النقدية والتغير في حقوق الملكية وميزان المراجعة",
     "exp.b4": "أضفت إقفال الفترات وإقفال نهاية السنة، والأصول الثابتة وفق IAS 16/36، والمخزون بالمتوسط المرجّح وفق IAS 2، ودورة المشتريات بالمطابقة الثلاثية",
     "exp.b5": "رقّيت الواجهة من <strong>Angular 8 إلى 21</strong> في 13 خطوة متدرجة دون كسر أي مسار، وبنيت بوابة MCP تتيح لمساعدي الذكاء الاصطناعي العمل على بيانات الشركة بأمان عبر OAuth 2.0 + PKCE وموافقة بشرية",
     "exp.d2": "إطلاق <strong>تطبيقَي موبايل في الإنتاج</strong> بـFlutter لجهة تعليمية سعودية باستخدام BLoC وClean Architecture وإشعارات Firebase",
