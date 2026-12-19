@@ -127,6 +127,13 @@ h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,2.6vw
 .stack{display:flex;flex-wrap:wrap;gap:8px}
 .st{font-family:var(--font-mono);font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:8px 13px;color:var(--ink-2)}
 
+.brief{margin-top:34px;display:grid;grid-template-columns:max-content 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg-2);max-width:820px}
+.brief dt,.brief dd{margin:0;padding:13px 20px;border-top:1px solid var(--line);font-size:.94rem}
+.brief dt{color:var(--ink);font-weight:700;padding-inline-end:6px}
+.brief dd{color:var(--ink-2)}
+.brief dt:first-of-type,.brief dd:first-of-type{border-top:0}
+@media(max-width:560px){.brief{grid-template-columns:1fr}.brief dt{padding:13px 16px 0}.brief dd{padding:3px 16px 13px;border-top:0}}
+
 footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--ink-3);font-size:.86rem}
 footer a{color:var(--mint)}
 .disc{max-width:60ch}
@@ -152,6 +159,12 @@ footer a{color:var(--mint)}
   <div class="eyebrow" data-t="hero.eyebrow">Ataa Education Authority &middot; Saudi Arabia</div>
   <h1 data-t="hero.h1">Two Flutter apps where the same screen tells different people <em>different truths</em>.</h1>
   <p class="lede" data-t="hero.lede">QMS and OPS ship as separate products on one platform. What a member sees, and what they are allowed to approve, is resolved per membership rather than per screen — so the module map below is not a menu, it is a permission model.</p>
+  <dl class="brief">
+    <dt data-t="b1.t">What it is</dt><dd data-t="b1.d">Two internal Flutter apps for a Saudi education authority: QMS for quality management and OPS for operational planning.</dd>
+    <dt data-t="b2.t">My part</dt><dd data-t="b2.d">I built both apps with BLoC and clean architecture, on one shared design system.</dd>
+    <dt data-t="b3.t">Hardest problem</dt><dd data-t="b3.d">The same plan can read &ldquo;approved&rdquo; to a director and &ldquo;awaiting&rdquo; to the officer who filed it, so access and approval are resolved per membership.</dd>
+    <dt data-t="b4.t">Result</dt><dd data-t="b4.d">Two apps in production, 29 feature modules, Arabic-first from the first screen.</dd>
+  </dl>
   <div class="facts">
     <span class="fact"><b>29</b> <span data-t="f.modules">feature modules</span></span>
     <span class="fact"><b>31</b> <span data-t="f.roles">role codes</span></span>
@@ -236,7 +249,7 @@ footer a{color:var(--mint)}
 </div></section>
 
 <footer><div class="wrap">
-  <p class="disc" data-t="foot.disc">Both apps are internal tools for a Saudi education authority, so there is no public build to link. This page describes the engineering rather than showing screens I am not free to publish.</p>
+  <p class="disc" data-t="foot.disc">Both apps are internal tools for a Saudi education authority, so there is no public build to link. This page describes the engineering rather than showing screens I am not free to publish; I am happy to walk through the decisions in an interview.</p>
   <p style="margin-top:16px"><a href="../index.html#projects" data-t="foot.back">&#8592; Back to the rest of the work</a></p>
 </div></footer>
 
@@ -298,8 +311,16 @@ const T = {
   'hero.eyebrow':['Ataa Education Authority &middot; Saudi Arabia','جهة عطاء التعليمية &middot; السعودية'],
   'hero.h1':['Two Flutter apps where the same screen tells different people <em>different truths</em>.','تطبيقان بـFlutter، نفس الشاشة بتقول لكل واحد <em>حقيقة مختلفة</em>.'],
   'hero.lede':['QMS and OPS ship as separate products on one platform. What a member sees, and what they are allowed to approve, is resolved per membership rather than per screen — so the module map below is not a menu, it is a permission model.','QMS و OPS منتجان منفصلان على منصة واحدة. اللي العضو بيشوفه، واللي مسموح له يعتمده، بيتحدّد حسب عضويته مش حسب الشاشة — فخريطة الموديولات تحت مش قائمة، دي نموذج صلاحيات.'],
+  'b1.t':['What it is','ما هو'],
+  'b1.d':['Two internal Flutter apps for a Saudi education authority: QMS for quality management and OPS for operational planning.','تطبيقان داخليان بـFlutter لجهة تعليمية سعودية: QMS لإدارة الجودة، وOPS للتخطيط التشغيلي.'],
+  'b2.t':['My part','دوري'],
+  'b2.d':['I built both apps with BLoC and clean architecture, on one shared design system.','بنيت التطبيقين بـBLoC ومعمارية نظيفة، على نظام تصميم واحد مشترك.'],
+  'b3.t':['Hardest problem','أصعب مشكلة'],
+  'b3.d':['The same plan can read &ldquo;approved&rdquo; to a director and &ldquo;awaiting&rdquo; to the officer who filed it, so access and approval are resolved per membership.','نفس الخطة ممكن تظهر «معتمدة» لمدير و«بانتظار» للموظف اللي رفعها، فالصلاحية والاعتماد بيتحددوا حسب العضوية.'],
+  'b4.t':['Result','النتيجة'],
+  'b4.d':['Two apps in production, 29 feature modules, Arabic-first from the first screen.','تطبيقان في الإنتاج، و29 موديول، وعربي أولاً من أول شاشة.'],
   'f.modules':['feature modules','موديول وظيفي'],
-  'f.roles':['role codes','كود صلاحية'],
+  'f.roles':['role codes','كود دور'],
   'f.apps':['production apps','تطبيق في الإنتاج'],
   'f.rtl':['Arabic-first, RTL','عربي أولاً، RTL'],
   'k.roles':['The signature problem','المشكلة الأساسية'],
@@ -327,7 +348,7 @@ const T = {
   'nt4.p':['Cairo is bundled at 400, 500, 600 and 700 as four separate files. With Regular alone, Flutter synthesises the heavier weights by thickening strokes, which closes the counters of ص ض ه ع until they render as solid blobs. On an Arabic-first product that is a legibility bug, not a polish item.','خط Cairo متسلّم بأربع ملفات منفصلة: 400 و500 و600 و700. لأن Flutter بالـRegular لوحده بيزوّر الأوزان التقيلة بتغليظ الحروف، وده بيقفل عيون ص ض ه ع لحد ما تبقى كتلة صمّاء. وفي منتج عربي أولاً دي مشكلة وضوح، مش رفاهية.'],
   'k.stack':['Built with','مبني بـ'],
   'h.stack':['Flutter, held to a clean architecture.','Flutter بمعمارية نظيفة.'],
-  'foot.disc':['Both apps are internal tools for a Saudi education authority, so there is no public build to link. This page describes the engineering rather than showing screens I am not free to publish.','التطبيقان أدوات داخلية لجهة تعليمية سعودية، فمفيش نسخة عامة أقدر أربطها. الصفحة دي بتشرح الهندسة بدل ما تعرض شاشات مش من حقي أنشرها.'],
+  'foot.disc':['Both apps are internal tools for a Saudi education authority, so there is no public build to link. This page describes the engineering rather than showing screens I am not free to publish; I am happy to walk through the decisions in an interview.','التطبيقان أدوات داخلية لجهة تعليمية سعودية، فمفيش نسخة عامة أقدر أربطها. الصفحة دي بتشرح الهندسة بدل ما تعرض شاشات مش من حقي أنشرها، ويسعدني أشرح القرارات دي في مقابلة.'],
   'foot.back':['&#8592; Back to the rest of the work','&#8592; رجوع لباقي الشغل']
 };
 

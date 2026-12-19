@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bonyan ERP — Multi-Tenant SaaS ERP &amp; Accounting Core | Mohamed Mahmoud</title>
-<meta name="description" content="Case study: Bonyan ERP, a multi-tenant SaaS ERP with 160+ company workspaces and a double-entry accounting core designed by a former accountant.">
+<meta name="description" content="Case study: Bonyan ERP, a multi-tenant SaaS ERP with 160+ company workspaces (trials included) and a double-entry accounting core designed by a former accountant.">
 <meta name="author" content="Mohamed Mahmoud">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://eng-mohamed-elsayedahmed.github.io/portfolio/projects/bonyan-erp.html">
@@ -146,6 +146,13 @@ tr.tot td{font-weight:700;color:var(--ink);border-bottom:none}
 .st{font-family:var(--font-mono);font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:8px 13px;color:var(--ink-2)}
 .st b{color:var(--ink);font-weight:500}
 
+.brief{margin-top:34px;display:grid;grid-template-columns:max-content 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg-2);max-width:820px}
+.brief dt,.brief dd{margin:0;padding:13px 20px;border-top:1px solid var(--line);font-size:.94rem}
+.brief dt{color:var(--ink);font-weight:700;padding-inline-end:6px}
+.brief dd{color:var(--ink-2)}
+.brief dt:first-of-type,.brief dd:first-of-type{border-top:0}
+@media(max-width:560px){.brief{grid-template-columns:1fr}.brief dt{padding:13px 16px 0}.brief dd{padding:3px 16px 13px;border-top:0}}
+
 footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--ink-3);font-size:.86rem}
 footer a{color:var(--blue-2)}
 .disc{max-width:70ch}
@@ -169,15 +176,21 @@ footer a{color:var(--blue-2)}
 <header class="hero"><div class="wrap">
   <div class="eyebrow" data-t="hero.eyebrow">Bonyan ERP &middot; SaaS product &middot; Software Engineer</div>
   <h1 data-t="hero.h1">An ERP whose books an <em>auditor</em> can read.</h1>
-  <p class="lede" data-t="hero.lede">Bonyan is a multi-tenant SaaS ERP for project-based companies &mdash; contracting, finishing, fit-out and real-estate firms that need to know which project makes money. It is the largest system I have worked on. I built its foundation, <b>Loom ERP</b>, from scratch, and today I <b>keep building it with a small team, from the interface to the database</b>. I designed its accounting core with the eye of the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.</p>
+  <p class="lede" data-t="hero.lede">Bonyan is a multi-tenant SaaS ERP for project-based companies that need to know which project makes money, and it is the largest system I have worked on. I designed its accounting core with the eye of the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.</p>
   <div class="facts">
-    <span class="fact"><b>160+</b> <span data-t="f.tenants">company workspaces</span></span>
+    <span class="fact"><b>160+</b> <span data-t="f.tenants">company workspaces, trials included</span></span>
     <span class="fact"><b>88</b> <span data-t="f.accounts">accounts in the starting chart</span></span>
     <span class="fact"><b>50+</b> <span data-t="f.rules">accounts wired to automatic posting</span></span>
     <span class="fact"><b>400+</b> <span data-t="f.perms">permission flags</span></span>
     <span class="fact"><b>70+</b> <span data-t="f.reports">printable reports &amp; documents</span></span>
     <span class="fact"><b>8 &rarr; 21</b> <span data-t="f.ng">Angular upgrade</span></span>
   </div>
+  <dl class="brief">
+    <dt data-t="b1.t">What it is</dt><dd data-t="b1.d">A commercial multi-tenant SaaS ERP for contracting, finishing, fit-out and real-estate companies.</dd>
+    <dt data-t="b2.t">My part</dt><dd data-t="b2.d">I built its foundation, Loom ERP, from scratch, designed the accounting core, and keep building the product with a small team.</dd>
+    <dt data-t="b3.t">Hardest problem</dt><dd data-t="b3.d">Keeping documents, ledger and reports in agreement. Entries are derived from the source document, so nobody keeps a second set of numbers.</dd>
+    <dt data-t="b4.t">Result</dt><dd data-t="b4.d">160+ company workspaces, trials and demos included, and 70+ printable reports and documents.</dd>
+  </dl>
   <div class="cta">
     <a class="btn primary" href="https://bonyan-erp.com" target="_blank" rel="noopener"><span data-t="cta.live">Visit bonyan-erp.com</span> &#8599;</a>
     <a class="btn" href="#ledger" data-t="cta.try">Try the ledger explorer &#8595;</a>
@@ -392,8 +405,16 @@ const T = {
   'nav.back':['Back to portfolio','رجوع للبورتفوليو'],
   'hero.eyebrow':['Bonyan ERP &middot; SaaS product &middot; Software Engineer','بنيان ERP &middot; منتج SaaS &middot; مهندس برمجيات'],
   'hero.h1':['An ERP whose books an <em>auditor</em> can read.','نظام ERP يستطيع <em>المراجع</em> أن يقرأ دفاتره.'],
-  'hero.lede':['Bonyan is a multi-tenant SaaS ERP for project-based companies &mdash; contracting, finishing, fit-out and real-estate firms that need to know which project makes money. It is the largest system I have worked on. I built its foundation, <b>Loom ERP</b>, from scratch, and today I <b>keep building it with a small team, from the interface to the database</b>. I designed its accounting core with the eye of the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.','بنيان نظام ERP سحابي متعدد الشركات للشركات القائمة على المشاريع &mdash; شركات المقاولات والتشطيبات والعقارات التي تحتاج أن تعرف أي مشروع يربح. وهو أكبر نظام عملت عليه. بنيت أساسه، <b>Loom ERP</b>، من الصفر، واليوم <b>أواصل تطويره ضمن فريق صغير، من الواجهة إلى قاعدة البيانات</b>. وصمّمت قلبه المحاسبي بعين المحاسب الذي كنته: <b>بكالوريوس تجارة شعبة محاسبة</b> وعامان في المراجعة والضرائب قبل أن أكتب كوداً في الإنتاج.'],
-  'f.tenants':['company workspaces','مساحة عمل لشركات'],
+  'hero.lede':['Bonyan is a multi-tenant SaaS ERP for project-based companies that need to know which project makes money, and it is the largest system I have worked on. I designed its accounting core with the eye of the accountant I used to be: a <b>Bachelor of Commerce in Accounting</b> and two years of audit and tax work before I wrote production code.','بنيان نظام ERP سحابي متعدد الشركات للشركات القائمة على المشاريع التي تحتاج أن تعرف أي مشروع يربح، وهو أكبر نظام عملت عليه. صمّمت قلبه المحاسبي بعين المحاسب الذي كنته: <b>بكالوريوس تجارة شعبة محاسبة</b>، وعامان في المراجعة والضرائب قبل أن أكتب أول كود في الإنتاج.'],
+  'b1.t':['What it is','ما هو'],
+  'b1.d':['A commercial multi-tenant SaaS ERP for contracting, finishing, fit-out and real-estate companies.','نظام ERP تجاري سحابي متعدد الشركات لشركات المقاولات والتشطيبات والعقارات.'],
+  'b2.t':['My part','دوري'],
+  'b2.d':['I built its foundation, Loom ERP, from scratch, designed the accounting core, and keep building the product with a small team.','بنيت أساسه Loom ERP من الصفر، وصمّمت القلب المحاسبي، وأواصل بناء المنتج مع فريق صغير.'],
+  'b3.t':['Hardest problem','أصعب مشكلة'],
+  'b3.d':['Keeping documents, ledger and reports in agreement. Entries are derived from the source document, so nobody keeps a second set of numbers.','أن تتفق المستندات والدفتر والتقارير دائماً. القيود تُشتق من المستند الأصلي، فلا توجد نسخة ثانية من الأرقام.'],
+  'b4.t':['Result','النتيجة'],
+  'b4.d':['160+ company workspaces, trials and demos included, and 70+ printable reports and documents.','أكثر من 160 مساحة عمل لشركات، تشمل التجريبية والعروض، وأكثر من 70 تقريراً ومستنداً للطباعة.'],
+  'f.tenants':['company workspaces, trials included','مساحة عمل لشركات، تشمل التجريبية'],
   'f.accounts':['accounts in the starting chart','حساباً في الشجرة الأساسية'],
   'f.rules':['accounts wired to automatic posting','حساباً مربوطاً بالترحيل التلقائي'],
   'f.perms':['permission flags','صلاحية تفصيلية'],

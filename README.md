@@ -2,7 +2,7 @@
 
 Live site: https://eng-mohamed-elsayedahmed.github.io/portfolio/ (English and Arabic)
 
-Software Engineer who started as an accountant. I build **Bonyan ERP**, a multi-tenant SaaS with 160+ company workspaces, and designed its double-entry accounting core, where **50+ automatic posting rules** turn everyday operations into journal entries. I also shipped **two production Flutter apps** (iOS and Android) for a Saudi education authority.
+Software Engineer who started as an accountant. I build **Bonyan ERP**, a multi-tenant SaaS with 160+ company workspaces (trials included), and designed its double-entry accounting core, where **50+ automatic posting rules** turn everyday operations into journal entries. I also shipped **two production Flutter apps** (iOS and Android) for a Saudi education authority.
 
 ## Case studies
 

@@ -1766,6 +1766,7 @@ a.project-link-tag i {
 }
 
 .contact-card-icon.linkedin-icon { color: #0a66c2; background: rgba(10, 102, 194, 0.1); }
+.contact-card-icon.github-icon { color: var(--text-primary); background: rgba(128, 128, 128, 0.15); }
 .contact-card-icon.whatsapp-icon { color: #25d366; background: rgba(37, 211, 102, 0.1); }
 
 .contact-card-info h3 {
@@ -1773,6 +1774,10 @@ a.project-link-tag i {
     font-weight: 700;
     margin-bottom: 2px;
 }
+
+.contact-card-info { min-width: 0; }
+.contact-card-info .contact-link { overflow-wrap: anywhere; }
+[dir="rtl"] .contact-card-info .contact-link { text-align: right; }
 
 .contact-card-info p {
     font-size: 0.85rem;
