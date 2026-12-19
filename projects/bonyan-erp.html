@@ -135,6 +135,8 @@ tr.tot td{font-weight:700;color:var(--ink);border-bottom:none}
 .tree li.on .c{color:var(--blue-2)}
 :root[data-theme="light"] .tree li.on .c{color:var(--blue)}
 .fine{margin-top:14px;font-size:.78rem;color:var(--ink-3);max-width:80ch}
+.fine a{color:var(--blue-2);text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="light"] .fine a{color:var(--blue)}
 
 /* ---- notes ---- */
 .notes{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
@@ -227,6 +229,7 @@ footer a{color:var(--blue-2)}
     </div>
   </div>
   <p class="fine" data-t="n.fine">Account codes and names are the real seed chart every new Bonyan tenant starts with (shortened here). Amounts are illustrative; tax rates and payroll deductions are configured per company.</p>
+  <p class="fine" data-t="n.demo">Bonyan&rsquo;s code is private, so I wrote a small separate example of the same idea: <a href="https://github.com/eng-mohamed-elsayedahmed/double-entry-demo" target="_blank" rel="noopener">double-entry-demo on GitHub</a>. Posting rules, reversals and tests, with none of Bonyan&rsquo;s code in it.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -433,6 +436,7 @@ const T = {
   't.cr':['Credit','دائن'],
   't.chart':['Chart of accounts','شجرة الحسابات'],
   't.depth':['up to 5 levels &middot; 5 roots','حتى 5 مستويات &middot; 5 جذور'],
+  'n.demo':['Bonyan&rsquo;s code is private, so I wrote a small separate example of the same idea: <a href="https://github.com/eng-mohamed-elsayedahmed/double-entry-demo" target="_blank" rel="noopener">double-entry-demo on GitHub</a>. Posting rules, reversals and tests, with none of Bonyan&rsquo;s code in it.','كود بنيان خاص، فكتبت مثالاً صغيراً مستقلاً للفكرة نفسها: <a href="https://github.com/eng-mohamed-elsayedahmed/double-entry-demo" target="_blank" rel="noopener">double-entry-demo على GitHub</a>. فيه قواعد ترحيل وعكس للقيود واختبارات، ولا يحتوي على أي كود من بنيان.'],
   'n.fine':['Account codes and names are the real seed chart every new Bonyan tenant starts with (shortened here). Amounts are illustrative; tax rates and payroll deductions are configured per company.','أكواد الحسابات وأسماؤها هي الشجرة الأساسية الحقيقية التي تبدأ بها كل شركة جديدة على بنيان (مختصرة هنا). المبالغ توضيحية، ونسب الضرائب واستقطاعات الرواتب تُضبط لكل شركة.'],
   'k.acc':['Why an accountant built it','لماذا بناه محاسب'],
   'h.acc':['Decisions that come from having closed the books myself.','قرارات تأتي من أنني أقفلت الدفاتر بنفسي من قبل.'],
