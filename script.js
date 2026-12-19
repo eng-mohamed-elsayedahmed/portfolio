@@ -14,6 +14,7 @@ const translations = {
     "nav.projects": "Projects",
     "nav.certifications": "Certifications",
     "nav.contact": "Contact",
+    "brand.name": "Mohamed Mahmoud",
 
     // Hero
     "hero.greeting": "Hi, I'm",
@@ -256,6 +257,7 @@ const translations = {
     "nav.projects": "المشاريع",
     "nav.certifications": "الشهادات",
     "nav.contact": "تواصل معي",
+    "brand.name": "محمد محمود",
 
     // Hero
     "hero.greeting": "مرحباً، أنا",
