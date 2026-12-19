@@ -2091,7 +2091,6 @@ a.project-link-tag i {
     .contact-arrow { display: none; }
 }
 
-
 /* link across to the tools and games hosted on the same domain */
 .footer-lab { margin: 0 0 0.75rem; font-size: 0.86rem; }
 .footer-lab a {
@@ -2107,10 +2106,34 @@ a.project-link-tag i {
 [dir="rtl"] .footer-lab i { transform: rotate(180deg); }
 
 /* Calmer hero: solid accent instead of gradients, stats in the text colour */
-.btn-primary{background:var(--accent-primary);box-shadow:none}
-.btn-primary:hover{box-shadow:none;filter:brightness(1.08)}
-.hero-title .gradient-text{background:none;-webkit-text-fill-color:currentColor;color:#818cf8}
-[data-theme="light"] .hero-title .gradient-text{color:#4f46e5}
-.stat-number,.stat-plus{background:none;-webkit-text-fill-color:currentColor;color:var(--text-primary)}
-.stat-plus{color:var(--accent-primary)}
+
+/* badges orbit the photo, not the whole grid column */
+.hero-image{width:fit-content;justify-self:center;margin-inline:auto}
 @media(max-width:480px){.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}}
+
+/* ---- Calmer sections: plain headings, no skill bars, flat about panel, visible project links ---- */
+
+.skill-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 16px; }
+.skill-item, [dir="rtl"] .skill-item { grid-template-columns: 36px minmax(0, 1fr); }
+.skill-category:hover { box-shadow: none; }
+
+/* the wide <pre> must not stretch the single mobile column */
+.about-grid > * { min-width: 0; }
+
+.project-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md, var(--shadow-lg)); }
+.project-card:hover .project-image img { transform: none; }
+.project-overlay { inset: auto 0 0 0; opacity: 1; justify-content: flex-start; padding: 36px 14px 12px; background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0)); pointer-events: none; }
+.project-links { justify-content: flex-start; gap: 8px; pointer-events: auto; }
+.project-link-tag { padding: 5px 12px; font-size: 0.78rem; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px); }
+a.project-link-tag { background: var(--accent-primary); }
+a.project-link-tag:hover { transform: none; filter: brightness(1.1); }
+[dir="rtl"] a.project-link-tag i { margin-right: 0; margin-left: 6px; }
+
+.cert-verify-icon { opacity: 0.7; }
+.cert-card:hover { transform: translateY(-2px); box-shadow: none; }
+
+@media (max-width: 600px) {
+    .hero-description { text-align: start; line-height: 1.65; }
+    .skill-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skill-item, [dir="rtl"] .skill-item { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
+}
